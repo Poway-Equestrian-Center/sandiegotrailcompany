@@ -23,9 +23,20 @@ AstroWind is a free, open-source website template built with **Astro v6** and **
 **Cloudflare only.** Netlify, Vercel, and Docker/nginx configs were removed — they
 were unused AstroWind template defaults and nothing referenced them.
 
-**Account ownership: GCT-owned.** Client sites are hosted in the Geeky Clean
-Technology Cloudflare account (`support@geekycleantechnology.com`), not in the
-client's own account. This is a standing policy, not a per-site choice.
+**Account ownership: client-owned.** This site is hosted in the client's own
+Cloudflare account, the same account that holds the Pages project `sdtc`. This is a
+deliberate exception to the standing Geeky Clean Technology policy of hosting client
+sites in the GCT account (`support@geekycleantechnology.com`); the policy still applies
+to other client sites. Create, configure and deploy this site's Worker only in the
+client's account.
+
+A Worker with the same name (`sandiegotrailcompany`) was created earlier in the GCT
+account under the old policy and may still be connected to this repo. Once the Worker
+in the client's account is building, disconnect the GCT one from this repo in the GCT
+dashboard (Worker → Settings → Builds → Disconnect). Do not do it by uninstalling the
+Cloudflare GitHub App, which the client's projects also use. Until then, every push
+also builds in the GCT account; ignore those builds and never attach a custom domain
+to that Worker.
 
 ### Migration in progress: Pages → Workers
 
@@ -35,7 +46,7 @@ connected to this repo, so every push triggers two builds.
 |         | Cloudflare Pages             | Workers Builds                  |
 | ------- | ---------------------------- | ------------------------------- |
 | Role    | **serving production today** | migration target                |
-| Account | client's (pre-policy)        | GCT's                           |
+| Account | client's                     | client's                        |
 | Project | `sdtc`                       | `sandiegotrailcompany`          |
 | Config  | dashboard settings           | `wrangler.jsonc` (in this repo) |
 
