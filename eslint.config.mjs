@@ -17,6 +17,9 @@ const config = [
     rules: {
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', destructuredArrayIgnorePattern: '^_' }],
       '@typescript-eslint/no-non-null-assertion': 'off',
+      // Page copy is prose full of apostrophes and quotes, carried over verbatim from the Astro pages.
+      // Escaping them would not change the rendered HTML.
+      'react/no-unescaped-entities': 'off',
     },
   },
   {
