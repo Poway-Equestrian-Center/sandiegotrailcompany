@@ -2,47 +2,60 @@
 
 ## Steps
 
-1. Create a new `.md` or `.mdx` file in `src/data/post/`
-2. Add required frontmatter:
+1. Create `src/data/post/<slug>.md`, or `.mdx` to use the post components. The file name is the URL:
+   `/blog/<slug>/`.
+2. Add frontmatter:
 
 ```yaml
 ---
-publishDate: 2026-01-15T00:00:00Z
 title: 'Your Post Title'
-excerpt: 'Brief description of the post'
-image: '~/assets/images/your-image.png'
-category: 'tutorials'
+excerpt: 'One or two sentences shown on the Journal page and in search results.'
+publishDate: 2026-12-15
+image: '/images/ride-trail.jpg'
+category: 'Ride & Learn'
 tags:
-  - astro
-  - tailwind
-author: 'Author Name'
+  - trail rides
+  - poway
+author: 'San Diego Trail Company'
 ---
 ```
 
-3. Write content in Markdown (or MDX for component embedding)
-4. Run `npm run build` to verify the post renders correctly
+3. Write the post in Markdown: `##` headings, lists, links and images. GitHub-flavoured Markdown (tables,
+   strikethrough) and smart quotes are on.
+4. Run `npm run build`. The post appears on `/blog/` and in the sitemap automatically.
 
-## Frontmatter Fields
+## Frontmatter fields
 
-| Field         | Required | Description                                    |
-| ------------- | -------- | ---------------------------------------------- |
-| `title`       | Yes      | Post title                                     |
-| `publishDate` | No       | ISO 8601 date                                  |
-| `updateDate`  | No       | ISO 8601 date                                  |
-| `draft`       | No       | Set `true` to hide from listing                |
-| `excerpt`     | No       | Summary for listing pages                      |
-| `image`       | No       | Path to hero image (use `~/` prefix for local) |
-| `category`    | No       | Single category string                         |
-| `tags`        | No       | Array of tag strings                           |
-| `author`      | No       | Author name                                    |
-| `metadata`    | No       | Override SEO metadata                          |
+The schema is the zod schema in `src/lib/posts.ts`. An invalid post fails the build.
 
-## URL Pattern
+| Field         | Required | Description                                                                                           |
+| ------------- | -------- | ----------------------------------------------------------------------------------------------------- |
+| `title`       | yes      | Post title                                                                                            |
+| `publishDate` | no       | `YYYY-MM-DD`; posts are sorted newest first                                                           |
+| `updateDate`  | no       | `YYYY-MM-DD`                                                                                          |
+| `draft`       | no       | `true` hides the post completely                                                                      |
+| `excerpt`     | no       | Summary on the Journal page; also the share text                                                      |
+| `image`       | no       | Featured image, a path under `public/` such as `/images/...`                                          |
+| `video`       | no       | Featured video instead of an image: `src`, `label` (required), `poster`, `width`, `height`, `caption` |
+| `category`    | no       | Single category string                                                                                |
+| `tags`        | no       | List of strings                                                                                       |
+| `author`      | no       | Author name                                                                                           |
+| `metadata`    | no       | SEO overrides: `title`, `description`, `robots`, `openGraph.images`…                                  |
 
-Posts are available at `/blog/{slug}` where slug is derived from the filename.
+## MDX components
+
+In a `.mdx` post, two components are available without importing them:
+
+```mdx
+<PostCta href="https://fareharbor.com/embeds/book/powaytrailcompany/items/">Book Your Ride</PostCta>
+
+<PostCallout title="At a glance" icon="tabler:horseshoe" items={['Ages 7 and up', 'Groups of six or fewer']} />
+```
+
+Don't add `import` lines. The only ones allowed are the two old `~/components/blog/*.astro` imports in the
+Rowdy Moms post, which are stripped at render time. Any other import fails the build.
 
 ## Notes
 
-- Reading time is calculated automatically via remark plugin
-- Images referenced with `~/` are optimized at build time
-- Use `.mdx` extension to embed Astro components in posts
+- Long titles: when `title` plus ` | San Diego Trail Company` exceeds 60 characters, the suffix is left off automatically.
+- Share images come from `metadata.openGraph.images`, then the video poster, then `image`, then the site default.

@@ -115,6 +115,17 @@ for (const route of [...ROUTES, NOT_FOUND_PROBE]) {
 
   const got = parse(html);
   const want = baseline[key];
+  if (!want) {
+    // A page added after the Astro site: nothing to compare its SEO tags with.
+    if (got.untracked) problems.push(`${got.untracked} FareHarbor link(s) without data-track="book-now"`);
+    links += got.fareharbor.length;
+    if (problems.length) {
+      failures++;
+      console.log(`FAIL ${route}`);
+      for (const p of problems) console.log(`     ${p}`);
+    } else console.log(`ok   ${route}  (no Astro baseline: GTM and booking links checked, SEO tags not compared)`);
+    continue;
+  }
   for (const field of ['title', 'description', 'canonical', 'robots', 'ogTitle', 'ogType']) {
     const allowed = ALLOWED[key]?.[field];
     const expected = allowed ? allowed.expected : want[field];

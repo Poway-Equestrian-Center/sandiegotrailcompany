@@ -1,166 +1,194 @@
-# AstroWind Agent Instructions
+# San Diego Trail Company: Agent Instructions
 
-## Project Overview
+## Project overview
 
-AstroWind is a free, open-source website template built with **Astro v6** and **Tailwind CSS v4**. It generates a fully static site optimized for performance, SEO, and accessibility.
+Marketing site for San Diego Trail Company (guided trail rides, ranch stays, equine programs and horse rescue
+in Poway, CA). Built with **Next.js** (App Router, React Server Components) and **Tailwind CSS v4**. Every
+page is generated statically at build time.
 
-**Stack:** Astro v6 | Tailwind CSS v4 | TypeScript 5.9 | MDX | Sharp
+It was rebuilt from an Astro 6 / AstroWind site. The Astro source is at the git tag `astro-final`.
+[MIGRATION.md](./MIGRATION.md) records what was ported and why. [LAUNCH.md](./LAUNCH.md) is the cutover runbook.
+[GTM-HANDOFF.md](./GTM-HANDOFF.md) covers tracking.
 
-## Quick Reference
+**Stack:**
 
-| Command           | Purpose                             |
-| ----------------- | ----------------------------------- |
-| `npm run dev`     | Start dev server at localhost:4321  |
-| `npm run build`   | Production build to `./dist/`       |
-| `npm run preview` | Preview production build locally    |
-| `npm run check`   | Run astro check + ESLint + Prettier |
-| `npm run fix`     | Auto-fix ESLint + Prettier issues   |
+- Next.js 16.5
+- React 19.3
+- TypeScript 6
+- Tailwind CSS 4.3
+- MDX via `next-mdx-remote`
+- ESLint 9 + Prettier
 
-**Node.js requirement:** >= 22.12.0
+All versions are pinned exactly in `package.json`.
+
+## Quick reference
+
+| Command                   | Purpose                                                                  |
+| ------------------------- | ------------------------------------------------------------------------ |
+| `npm run dev`             | Dev server at http://localhost:3000                                      |
+| `npm run build`           | Production build (`.next/`)                                              |
+| `npm start`               | Serve the production build at http://localhost:3000                      |
+| `npm run check`           | ESLint + Prettier check + `tsc --noEmit`                                 |
+| `npm run fix`             | Auto-fix ESLint + Prettier issues                                        |
+| `npm run verify -- <url>` | Routes, redirects, page code and dataLayer checks against a running site |
+
+**Node.js:** 22.x.
+
+## Rules that protect the business
+
+- **No URL may 404.** `public/_redirects` is the legacy WordPress and restructure URL map, about 64 rules.
+  Many came from Search Console 404 reports, and ad traffic still lands on them. `next.config.ts` reads that
+  file and serves each rule as a single 301 that keeps the query string (`gclid`, `utm_*`). **Never delete a
+  rule.** To add one, add a line to `public/_redirects`, in either the bare or the trailing-slash form; both are
+  handled. Then run `npm run verify`.
+- **Do not change FareHarbor link URLs or the FareHarbor embed script.** Booking links go through
+  `~/components/common/Link`, which adds `data-track="book-now"` for the GTM click trigger.
+- **Tracking runs only through Google Tag Manager** (`GTM-KGZJDL64` in `src/lib/config.ts`). Never hard-code
+  a GA4 or Google Ads tag. The consent default must stay directly before the GTM loader in `<head>`
+  (`src/components/analytics/GoogleTagManager.tsx`).
+- **Every internal link goes through `~/components/common/Link`.** It uses `next/link` for client-side
+  navigation. `PageViewTracker` pushes a `page_view` dataLayer event after each client-side navigation, and
+  GTM's page-view tags depend on it. A raw `<a href="/…">` works, but it does a full page reload.
+- **Do not set `output: 'export'`** in `next.config.ts`. It disables `redirects()` and image optimization.
+- **Keep `trailingSlash: true` and `skipTrailingSlashRedirect: true`** with the normalization rules at the end
+  of `redirects()`. Together they give every legacy URL exactly one hop (see the comments in `next.config.ts`).
 
 ## Deployment
 
-**Cloudflare only.** Netlify, Vercel, and Docker/nginx configs were removed — they
-were unused AstroWind template defaults and nothing referenced them.
+**Target: Vercel, with Cloudflare kept for DNS only.** Until the cutover in [LAUNCH.md](./LAUNCH.md),
+production still serves the Astro build from Cloudflare, and `main` still holds the Astro source.
 
-**Account ownership: GCT-owned.** Client sites are hosted in the Geeky Clean
-Technology Cloudflare account (`support@geekycleantechnology.com`), not in the
-client's own account. This is a standing policy, not a per-site choice.
+| Setting         | Value                                                               |
+| --------------- | ------------------------------------------------------------------- |
+| Framework       | Next.js (Vercel detects it)                                         |
+| Build command   | `npm run build`                                                     |
+| Install command | `npm ci`                                                            |
+| Node version    | 22.x                                                                |
+| Env variables   | none required (`NEXT_PUBLIC_WEB3FORMS_KEY` is an optional override) |
 
-### Migration in progress: Pages → Workers
+There is no `vercel.json`. Redirects and headers live in `next.config.ts`, so `next start` behaves like
+production and the verify scripts can test it locally.
 
-This site is mid-migration between two Cloudflare products. Both are currently
-connected to this repo, so every push triggers two builds.
+**Account ownership: GCT-owned.** Client sites are hosted in Geeky Clean Technology accounts, not the
+client's own. This is a standing policy, not a per-site choice.
 
-|         | Cloudflare Pages             | Workers Builds                  |
-| ------- | ---------------------------- | ------------------------------- |
-| Role    | **serving production today** | migration target                |
-| Account | client's (pre-policy)        | GCT's                           |
-| Project | `sdtc`                       | `sandiegotrailcompany`          |
-| Config  | dashboard settings           | `wrangler.jsonc` (in this repo) |
+### Leftovers from Cloudflare hosting
 
-Pages stays connected and live until the Worker is green, verified on its preview
-URL, and DNS has been cut over. **Do not disconnect Pages before then**, and do not
-disconnect it by uninstalling the Cloudflare GitHub App — that App is shared by both
-integrations, so removing it breaks the Worker too. Disconnect per-project in the
-Cloudflare dashboard instead.
+These stay until the cutover cleanup in LAUNCH.md is approved:
 
-| Setting           | Value                                   |
-| ----------------- | --------------------------------------- |
-| Build command     | `npm run build`                         |
-| Build output      | `dist` (`assets.directory` in wrangler) |
-| Deploy command    | `npx wrangler deploy` (Workers)         |
-| Node version      | 22 (`engines` requires >= 22.12.0)      |
-| Astro output mode | `static` — no adapter needed            |
+- `wrangler.jsonc`
+- `public/_headers`
+- `legacy/`
 
-`wrangler.jsonc` is assets-only: no `main` field and no `@astrojs/cloudflare`
-adapter, because every page is prerendered. Adding the adapter would flip Astro to
-`output: 'server'` and move all 26 pages to on-demand rendering.
-
-Two files in `public/` are copied verbatim into `dist/`. Both Pages and Workers read
-them natively from the output directory, so they survive the migration unchanged.
-**Neither is generated — edit them by hand:**
-
-- **`public/_headers`** — sets `Cache-Control: public, max-age=31536000, immutable`
-  on `/_astro/*`. Astro fingerprints those filenames, so the long TTL is safe.
-  Losing this file silently degrades repeat-visit performance; nothing will error.
-- **`public/_redirects`** — the legacy WordPress URL map. ~40 301s preserving link
-  equity from the pre-Astro SiteGround site, plus the Sep 2026 restructure under
-  `ride-and-learn/` and `stay-and-celebrate/`. Several were added from Google Search
-  Console 404 reports. **Treat as SEO-load-bearing: deleting a rule re-breaks a URL
-  that currently resolves.** Add both trailing-slash and bare forms for new entries.
-
-`src/config.yaml` sets `trailingSlash: true`, so Astro emits `/about/index.html`,
-which both Pages and Workers serve at `/about/` without extra configuration.
-
-One Workers-only caveat for later: rules in `_redirects` and `_headers` are **not**
-applied to responses generated by Worker code. That is harmless while this is an
-assets-only Worker, but it matters the day SSR or a `run_worker_first` middleware is
-added.
+Cloudflare Pages (project `sdtc`) and Workers Builds (`sandiegotrailcompany`) are still connected to this
+repo. Their builds of any non-Astro commit fail, which is harmless because a failed build leaves the live
+deployment in place. **Never disconnect them by uninstalling the Cloudflare GitHub App:** both integrations
+share it. Disconnect each project in the Cloudflare dashboard instead.
 
 ## Architecture
 
-### Directory Structure
-
 ```
 src/
-  assets/styles/tailwind.css   # Tailwind v4 config (themes, utilities, plugins)
+  app/                    # App Router: one folder per URL, each with page.tsx
+    layout.tsx            # <html>, fonts, GTM, header, footer, PageViewTracker
+    globals.css           # Tailwind v4 theme, brand variables, site-specific CSS
+    fonts.ts              # next/font: DM Sans (body) + Cormorant Garamond (headings)
+    not-found.tsx         # 404 page (noindex, no canonical)
+    robots.ts, sitemap.ts, sitemap-index.xml/, sitemap-0.xml/
+    blog/                 # Journal index and [slug] (posts and pages 2+)
+    contact/              # ContactForm.tsx is the only form (web3forms)
   components/
-    common/        # Shared: Image, Metadata, Analytics, ToggleTheme
-    ui/            # Primitives: Button, Headline, WidgetWrapper, ItemGrid
-    widgets/       # Page sections: Hero, Features, Pricing, Header, Footer
-    blog/          # Blog: SinglePost, List, Pagination, Tags
-    CustomStyles.astro  # CSS variables for colors and fonts
-  content.config.ts    # Content Collections schema (Astro v6 location)
-  data/post/           # Blog posts (.md, .mdx)
-  layouts/             # Layout.astro, PageLayout.astro, MarkdownLayout.astro
-  pages/               # File-based routing
-  utils/               # blog.ts, images.ts, permalinks.ts, frontmatter.ts
-  config.yaml          # Site configuration (loaded as virtual module)
-  navigation.ts        # Navigation structure
-  types.d.ts           # TypeScript type definitions
-vendor/integration/    # Custom Astro integration for config loading
+    analytics/            # GoogleTagManager, PageViewTracker
+    common/               # Link, Image (next/image), Icon (tabler), JsonLd, IntersectObserver
+    sdtc/                 # Header, Footer, ServiceCard: site-specific
+    ui/ + widgets/        # AstroWind-derived widgets (Hero, Content, Steps, FAQs, CallToAction…)
+    blog/                 # Post body (MDX), cards, share bar, search
+  data/post/              # Blog posts (.md / .mdx)
+  lib/
+    config.ts             # SITE, METADATA, ANALYTICS, BOOK_URL
+    metadata.ts           # buildMetadata(): title template, canonical, OG, robots
+    legacyRedirects.ts    # parses public/_redirects for next.config.ts
+    posts.ts, postMeta.ts # blog loader (gray-matter + zod) and post metadata
+    sitemap.ts            # STATIC_PATHS: add new pages here
+    css.ts                # css('a:b;c:d') → React style object
+public/                   # images/, videos/, _redirects, BingSiteAuth.xml: served as-is
+scripts/                  # verification scripts (see scripts/README.md)
 ```
 
-### Path Aliases
+**Path alias:** `~/` maps to `src/`.
 
-Use `~/` to import from `src/`:
+**Server first.** Pages and most components are server components. Only interactive pieces are
+`'use client'`:
 
-```typescript
-import Image from '~/components/common/Image.astro';
-import { SITE } from 'astrowind:config';
-```
+- the header menu
+- the contact form
+- blog search and share
+- `PageViewTracker`
+- `IntersectObserver`
 
-### Configuration System
+Keep it that way: client JavaScript is what costs mobile Lighthouse points.
 
-Site config lives in `src/config.yaml` and is loaded as a Vite virtual module `astrowind:config` by the custom integration in `vendor/integration/`. Exports: `SITE`, `I18N`, `METADATA`, `APP_BLOG`, `UI`, `ANALYTICS`.
+### Pages and metadata
 
-## Tailwind CSS v4
+Each page exports `metadata` built with `buildMetadata({ title, description, path })`. `path` is the page's
+URL with its trailing slash; it sets the canonical and `og:url`. Titles go through the
+`%s | San Diego Trail Company` template unless `ignoreTitleTemplate` is set. Structured data goes in
+`<JsonLd data={…} />`.
 
-Configuration is CSS-first in `src/assets/styles/tailwind.css`:
+### Styling
 
-- **Theme tokens:** `@theme { --color-primary: var(--aw-color-primary); ... }`
-- **Custom utilities:** `@utility bg-page { ... }`
-- **Dark mode:** Class-based via `@variant dark (&:where(.dark, .dark *))`
-- **Plugins:** `@plugin "@tailwindcss/typography"`
-- **Custom variant:** `@custom-variant intersect (&:not([no-intersect]))`
+Tailwind v4 is configured CSS-first in `src/app/globals.css`:
 
-CSS variables for colors/fonts are defined in `src/components/CustomStyles.astro` with light/dark theme variants.
+- `@theme` tokens: `primary`, `secondary`, `accent`, `default`, `muted`
+- `@utility` classes: `btn`, `btn-primary`, `bg-page`…
+- brand variables under `:root`
 
-The Vite plugin `@tailwindcss/vite` is configured in `astro.config.ts` (not as an Astro integration).
+The site is light-only; there is no dark mode. Use `twMerge`/`clsx` when a component accepts class
+overrides.
 
-### Class Merging
+| Brand color   | Value     | Use                                   |
+| ------------- | --------- | ------------------------------------- |
+| Saddle Brown  | `#3B2314` | Headlines, nav, footer, dark sections |
+| Sunbaked Gold | `#C49A3C` | CTA buttons, accents                  |
+| Canyon Sage   | `#8A9E7B` | Eyebrow labels, dividers, icons       |
+| Warm Linen    | `#F5F0E8` | Page background                       |
+| Charcoal      | `#2C2C2C` | Body text                             |
 
-Components use `twMerge` from `tailwind-merge` v3 for conditional class composition.
+Fonts come from `next/font`. Refer to them as `var(--font-dm-sans)` and `var(--font-cormorant)`, never by family name.
 
-## Content Collections
+### Images
 
-Defined in `src/content.config.ts` using the Astro v6 Content Layer API with `glob()` loader. Posts are in `src/data/post/` as `.md` or `.mdx` files.
+- Use `next/image`, directly or through `~/components/common/Image`, for `<img>` content.
+- Hero images get `priority` or `loading="eager"`; images further down the page stay lazy.
+- Many hand-written sections use CSS `background-image` on `/images/...`. That is intentional (MIGRATION.md
+  R4).
+- Remote images are allowed only from `images.unsplash.com` and `cdn.pixabay.com` (`next.config.ts`).
 
-Post frontmatter: `title` (required), `publishDate`, `updateDate`, `draft`, `excerpt`, `image`, `category`, `tags`, `author`, `metadata`.
+### Blog
 
-## Component Patterns
+Posts live in `src/data/post/`. The frontmatter schema is the zod schema in `src/lib/posts.ts`, and an invalid
+post fails the build. `.mdx` posts can use `<PostCta>` and `<PostCallout>` only. Their
+`import … from '~/components/blog/X.astro'` lines are kept for history and stripped at render time; any
+other import fails the build.
 
-- Props extend interfaces from `~/types`
-- Use `class:list` for conditional classes
-- Use `twMerge()` when accepting className overrides
-- Use named slots for layout composition
-- Widget components accept standardized props (see `~/types`)
+## Skills
 
-## Image Handling
+Step-by-step guides in `.agents/skills/`:
 
-`src/components/common/Image.astro` supports:
+- `add-page.md`
+- `add-blog-post.md`
+- `add-component.md`
+- `styling.md`
 
-- Local images via `astro:assets` (optimized by Sharp)
-- Remote images via Unpic CDN
-- Allowed domains (for providers Unpic can't detect, processed by Sharp): `cdn.pixabay.com`
+## Verification checklist
 
-Hero images use `loading="eager"` and `fetchpriority="high"`.
+After any change:
 
-## Verification Checklist
-
-After changes, always verify:
-
-1. `npm run build` succeeds
-2. `npm run check` passes (astro check + ESLint + Prettier)
-3. Visual check in browser: homepage, blog, dark mode, mobile menu
+1. `npm run check` passes.
+2. `npm run build` succeeds.
+3. `npm start`, then `npm run verify -- http://localhost:3000`. All four checks must pass. A new page also
+   needs adding to `ROUTES` in `scripts/lib/routes.mjs` and to `STATIC_PATHS` in `src/lib/sitemap.ts`.
+   `check-head` compares SEO tags with `scripts/baseline/astro-pages.json`: when you change a title,
+   description or booking link on purpose, update that page's entry in the same commit.
+4. For visual changes: `scripts/screenshots.mjs` before and after, then `scripts/compare-screenshots.py`.
+5. Check by eye in a browser: homepage, a page with a video hero, the mobile menu, a blog post.

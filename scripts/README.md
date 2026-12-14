@@ -42,3 +42,8 @@ in `/tmp/shots-compare/<viewport>/` to see what changed.
 - `baseline/lighthouse-astro.json`: Lighthouse scores of that build, measured with `lighthouse.mjs`'s settings.
 
 Intended differences from the Astro build are listed in `check-head.mjs` (`ALLOWED`) and in MIGRATION.md.
+
+After launch, the baseline is the record of what the site looked like at the switch, not a rule. When you
+change a page's title, description or booking links on purpose, `check-head` will flag it. Update that page's
+entry in `baseline/astro-pages.json` in the same commit. Pages added after the switch have no entry; for
+those, `check-head` checks GTM and booking-link tagging only.

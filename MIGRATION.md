@@ -1,11 +1,13 @@
 # Astro → Next.js migration plan
 
-Status: Phase 1 approved at Checkpoint 1. Phase 2 (baseline + scaffold) in progress.
+Status: port complete and verified (Phases 1–4 approved at Checkpoints 1–3). Phase 5 docs written. Next:
+the pull request into `main`, then the cutover in [LAUNCH.md](./LAUNCH.md).
 Source of truth: `main` @ `b4512f8` (Astro 6.4, Tailwind 4.3, AstroWind 1.0.0-beta.63).
 Target: Next.js 16.5 (App Router) + React 19.3 + Tailwind CSS 4.3, Node 22, on Vercel. Cloudflare stays DNS-only.
 
 Everything in this document comes from reading the source and from a local `npm run build` of the Astro
-site (27 HTML pages, `dist/`). Nothing has been committed, tagged or pushed yet.
+site (27 HTML pages, `dist/`). Sections 1–7 are the plan as approved at Checkpoint 1; sections 8 and 9 record
+what was done and measured.
 
 ---
 
@@ -563,3 +565,20 @@ page views only; no conversions or bookings were sent. They can be excluded in G
 
 **npm audit.** 2 moderate findings in `postcss-selector-parser` through `@tailwindcss/typography`, which runs
 only at build time; the only fix offered downgrades the plugin. Left as is.
+
+## 10. Summary
+
+- **Same site.** All 26 pages and the 404 have identical visible text, links, alt text and SEO tags (the
+  intended exceptions are listed above). Screenshots at 1440 and 390 px match the Astro build in height
+  everywhere, with at most 0.35% of pixels different.
+- **Every URL keeps working.** 25 pages answer 200, and 66 legacy rules redirect in a single 301 that keeps
+  `gclid` and UTM parameters. The sitemaps, `robots.txt` and the Bing verification file are in place.
+- **Tracking.** GTM, consent defaults and the `<noscript>` fallback are unchanged. A `page_view` event covers
+  in-site navigation, and all 105 FareHarbor links carry `data-track="book-now"`. GTM and GA4 need the
+  changes in GTM-HANDOFF.md before the cutover.
+- **Speed.** Lighthouse performance is equal or better everywhere except mobile horseback-riding, which
+  matches Astro when both are measured side by side but scores below the stored baseline (§9).
+- **Open items for the owner:**
+  - R13: replace the two dead Unsplash photos on `/landing/`.
+  - R11: consent banner, if EU traffic matters.
+  - The post-launch cleanup listed in LAUNCH.md.

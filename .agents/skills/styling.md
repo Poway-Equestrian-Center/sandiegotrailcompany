@@ -1,75 +1,66 @@
 # Styling Guide
 
-## Tailwind CSS v4 Configuration
+## Where styles live
 
-All Tailwind config is in `src/assets/styles/tailwind.css`:
+Everything is in `src/app/globals.css`, Tailwind v4 CSS-first. There is no `tailwind.config.js`.
 
-### Theme Tokens
+- `@theme`: design tokens that become utilities.
+- `:root`: brand variables (`--aw-color-*`, `--aw-font-*`).
+- `@utility`: custom utilities (`btn`, `bg-page`…).
+- Unlayered blocks at the end: site-specific CSS (carousel fade, matcha palette, share bar, `.post-body`). They
+  win over Tailwind utilities, as they did on the Astro site.
 
-Defined in `@theme` block, mapped to CSS variables from `CustomStyles.astro`:
+The site is **light-only**: there is no dark mode and no `dark:` variant.
 
-| Token               | CSS Variable              | Usage                            |
-| ------------------- | ------------------------- | -------------------------------- |
-| `--color-primary`   | `--aw-color-primary`      | `bg-primary`, `text-primary`     |
-| `--color-secondary` | `--aw-color-secondary`    | `bg-secondary`, `text-secondary` |
-| `--color-accent`    | `--aw-color-accent`       | `bg-accent`, `text-accent`       |
-| `--color-default`   | `--aw-color-text-default` | `text-default`                   |
-| `--color-muted`     | `--aw-color-text-muted`   | `text-muted`                     |
+## Theme tokens
 
-### Custom Utilities
+| Token               | Variable                  | Value        | Usage                            |
+| ------------------- | ------------------------- | ------------ | -------------------------------- |
+| `--color-primary`   | `--aw-color-primary`      | `#3b2314`    | `bg-primary`, `text-primary`     |
+| `--color-secondary` | `--aw-color-secondary`    | `#c49a3c`    | `bg-secondary`, `text-secondary` |
+| `--color-accent`    | `--aw-color-accent`       | `#8a9e7b`    | `bg-accent`, `text-accent`       |
+| `--color-default`   | `--aw-color-text-default` | `#2c2c2c`    | `text-default`                   |
+| `--color-muted`     | `--aw-color-text-muted`   | 66% charcoal | `text-muted`                     |
 
-| Utility         | Purpose               |
-| --------------- | --------------------- |
-| `bg-page`       | Page background color |
-| `bg-dark`       | Dark page background  |
-| `text-page`     | Page text color       |
-| `btn`           | Base button styles    |
-| `btn-primary`   | Primary CTA button    |
-| `btn-secondary` | Secondary button      |
-| `btn-tertiary`  | Text-style button     |
+The page background is Warm Linen `#f5f0e8` (`bg-page`). Many hand-written pages use these hex values in
+inline styles directly; that is expected.
 
-### Dark Mode
+## Custom utilities
 
-Class-based: add/remove `.dark` on `<html>`. Registered as:
+| Utility         | Purpose                    |
+| --------------- | -------------------------- |
+| `bg-page`       | Warm Linen page background |
+| `bg-dark`       | Saddle Brown section       |
+| `text-page`     | Page text colour           |
+| `btn`           | Base button                |
+| `btn-primary`   | Primary call to action     |
+| `btn-secondary` | Secondary button           |
+| `btn-tertiary`  | Text-style button          |
 
-```css
-@variant dark (&:where(.dark, .dark *));
-```
+## Fonts
 
-Use `dark:` prefix on any utility: `dark:text-slate-300`, `dark:bg-slate-800`.
+Loaded with `next/font` in `src/app/fonts.ts`: DM Sans for body text and Cormorant Garamond for headings.
+They are self-hosted and not preloaded (preloading cost mobile Lighthouse points; see the comment there).
 
-### Scroll Animations
+- In CSS use `var(--font-dm-sans)` / `var(--font-cormorant)`, or the `font-sans` / `font-serif` /
+  `font-heading` utilities.
+- Don't write the family names: `next/font` renames them.
+- To add a weight or a font, change `fonts.ts`. Every extra file is an extra download.
 
-Custom `intersect` variant for IntersectionObserver animations:
+## Changing a colour
+
+Edit the `--aw-color-*` variable under `:root` in `globals.css`. To add a token, add the variable there,
+then `--color-yourname: var(--aw-color-yourname);` in `@theme`. Use it as `bg-yourname`, `text-yourname`.
+
+## Scroll animations
 
 ```html
 <div class="intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"></div>
 ```
 
-## Changing Colors
+`~/components/common/IntersectObserver` (in the root layout) adds the `intersect` state.
 
-Edit `src/components/CustomStyles.astro`:
+## After a visual change
 
-```css
-:root {
-  --aw-color-primary: rgb(1 97 239);
-  --aw-color-secondary: rgb(1 84 207);
-  /* ... */
-}
-.dark {
-  --aw-color-primary: rgb(1 97 239);
-  /* ... */
-}
-```
-
-## Changing Fonts
-
-1. Install the font: `npm install @fontsource-variable/your-font`
-2. Import in `CustomStyles.astro`: `import '@fontsource-variable/your-font'`
-3. Update the CSS variable: `--aw-font-sans: 'Your Font Variable'`
-
-## Adding a New Theme Color
-
-1. Add the CSS variable in `CustomStyles.astro` for both `:root` and `.dark`
-2. Register in `tailwind.css` under `@theme`: `--color-yourcolor: var(--aw-color-yourcolor);`
-3. Use as `bg-yourcolor`, `text-yourcolor`, etc.
+Take screenshots before and after with `scripts/screenshots.mjs`, compare them with
+`scripts/compare-screenshots.py`, and check the page heights first (see `scripts/README.md`).
