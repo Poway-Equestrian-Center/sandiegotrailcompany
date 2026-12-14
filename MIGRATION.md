@@ -522,3 +522,44 @@ per page (105, same as Astro, all tagged); full-page screenshots at 1440 and 390
 (same page heights everywhere; under 0.1% of pixels differ on all but one, from image resampling and sub-pixel
 text; the most is 0.35% on the mobile shot of `/blog/rescue-rehab-retire-our-horses/`, the featured photo
 resampled by `next/image`).
+
+## 9. Phase 4 results
+
+Run against `next start` on the final build with `npm run verify -- http://localhost:3000` (see
+`scripts/README.md`).
+
+| Check                                                     | Result                                                                                                                       |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `check-routes` (25 pages, 5 files, 404 probe)             | 32/32 pass; `/_next/static` served `immutable`                                                                               |
+| `check-redirects` (one 301 hop, gclid/utm kept)           | 132/132 pass                                                                                                                 |
+| `check-head` (GTM, consent, SEO tags, FareHarbor)         | 26/26 pages pass                                                                                                             |
+| `check-datalayer` (/ → ride-and-learn → horseback → stay) | pass: consent first, one `page_view` per client-side navigation, correct path, location and title                            |
+| Screenshots, 1440 and 390 px                              | 52/52 same height as the baseline; most ≤ 0.1% of pixels differ, the most 0.35% (rescue-rehab mobile, `next/image` resample) |
+| `npm run check`, `npm run build`                          | pass (34 static pages)                                                                                                       |
+
+**Lighthouse** (`scripts/lighthouse.mjs`, Lighthouse 13.8.0, median of 3, Google tag hosts blocked):
+
+| Page                                | Form factor | Performance (Astro → Next) | Accessibility | Best practices | SEO       |
+| ----------------------------------- | ----------- | -------------------------- | ------------- | -------------- | --------- |
+| `/`                                 | mobile      | 91 → 100                   | 91 → 91       | 100 → 100      | 100 → 100 |
+| `/`                                 | desktop     | 99 → 100                   | same          | same           | same      |
+| `/ride-and-learn/horseback-riding/` | mobile      | 95 → 89                    | same          | same           | same      |
+| `/ride-and-learn/horseback-riding/` | desktop     | 100 → 100                  | same          | same           | same      |
+
+The mobile horseback-riding score is below the stored baseline. Run back to back in the same session
+(interleaved, 3 runs each), the two builds score the same: Astro 90/90/90, Next 90/91/91. LCP is the hero
+video on both (Astro about 3.2 s, Next about 3.17 s). The stored 95 came from a quieter run. The one real difference is about 190 ms of
+Total Blocking Time from React hydration (about 70 KB of JavaScript Astro did not ship); Astro's TBT is 0.
+
+**Font preloading.** `next/font` preloaded all four font files (155 KB, italics included) at high priority, which
+competed with the hero video on mobile. Both fonts now use `preload: false`, as Astro had no preloads. This
+raised the mobile horseback-riding score from 87 to 89 in the scripted runs.
+
+**Test traffic that reached GA4 and Google Ads.** The first Lighthouse run passed its blocked hosts as one
+comma-joined flag, which Lighthouse treats as a single pattern, so nothing was blocked. About 13 page views
+from `localhost` reached GA4 (`G-9WKN8YVVT9`) and the Google Ads remarketing tag (`AW-11177572368`). These were
+page views only; no conversions or bookings were sent. They can be excluded in GA4 with a hostname filter on
+`localhost`. The script now passes one flag per host and fails if any Google tag request succeeds.
+
+**npm audit.** 2 moderate findings in `postcss-selector-parser` through `@tailwindcss/typography`, which runs
+only at build time; the only fix offered downgrades the plugin. Left as is.

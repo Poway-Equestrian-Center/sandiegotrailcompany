@@ -1,8 +1,8 @@
 # Verification scripts
 
 Every script takes the site's base URL, so the same checks run against a local build, a Vercel preview or
-production. Node 22 and the Playwright Chromium that ships with the dev environment are all they need, except
-`compare-screenshots.py` (Python 3 + Pillow). Browser-based scripts block Google tag hosts, so test runs never
+production. They need Node 22 and the `playwright` dev dependency; on a fresh machine run
+`npx playwright install chromium` once to download its browser. `compare-screenshots.py` also needs Python 3 + Pillow. Browser-based scripts block Google tag hosts, so test runs never
 reach GA4 or Google Ads.
 
 ```bash
