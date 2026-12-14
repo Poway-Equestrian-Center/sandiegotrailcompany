@@ -1,0 +1,43 @@
+{
+  "baseUrl": "http://localhost:4321",
+  "runs": 3,
+  "date": "2026-12-13T23:59:59.066Z",
+  "results": {
+    "mobile /": {
+      "performance": 91,
+      "accessibility": 91,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcpMs": 3478,
+      "cls": 0,
+      "tbtMs": 0
+    },
+    "mobile /ride-and-learn/horseback-riding/": {
+      "performance": 95,
+      "accessibility": 91,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcpMs": 2796,
+      "cls": 0,
+      "tbtMs": 0
+    },
+    "desktop /": {
+      "performance": 99,
+      "accessibility": 91,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcpMs": 841,
+      "cls": 0.001,
+      "tbtMs": 0
+    },
+    "desktop /ride-and-learn/horseback-riding/": {
+      "performance": 100,
+      "accessibility": 91,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcpMs": 778,
+      "cls": 0,
+      "tbtMs": 0
+    }
+  }
+}

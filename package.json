@@ -14,7 +14,8 @@
     "format": "prettier --check .",
     "typecheck": "tsc --noEmit",
     "check": "npm run lint && npm run format && npm run typecheck",
-    "fix": "eslint --fix . && prettier -w ."
+    "fix": "eslint --fix . && prettier -w .",
+    "verify": "node scripts/verify.mjs"
   },
   "dependencies": {
     "@iconify-json/tabler": "1.2.51",

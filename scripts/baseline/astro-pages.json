@@ -1,0 +1,396 @@
+{
+  "source": "Astro build at tag astro-final (b4512f8)",
+  "pages": {
+    "/": {
+      "title": "San Diego Trail Company – Guided Trail Rides, Ranch Stays & Equine Programs in Poway, CA",
+      "description": "Experience Southern California's backcountry with guided horseback trail rides, boutique ranch stays, kids camps, equine coaching, and horse rescue in Poway, CA. Book your adventure today.",
+      "canonical": "https://www.sandiegotrailcompany.com/",
+      "robots": "index, follow",
+      "ogTitle": "San Diego Trail Company – Guided Trail Rides, Ranch Stays & Equine Programs in Poway, CA",
+      "ogType": "website",
+      "jsonLdTypes": ["LocalBusiness"],
+      "fareharbor": [
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/"
+      ]
+    },
+    "/about/": {
+      "title": "About Us – Our Story | San Diego Trail Company",
+      "description": "For over two decades, San Diego Trail Company has been a family-owned ranch and horse sanctuary in Poway, CA — offering trail rides, lessons, kids camps, and equine rescue.",
+      "canonical": "https://www.sandiegotrailcompany.com/about/",
+      "robots": "index, follow",
+      "ogTitle": "About Us – Our Story",
+      "ogType": "website",
+      "jsonLdTypes": ["AboutPage"],
+      "fareharbor": [
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/"
+      ]
+    },
+    "/contact/": {
+      "title": "Contact | San Diego Trail Company",
+      "description": "Get in touch with San Diego Trail Company in Poway, CA — questions about guided trail rides, ranch stays, private events, or our horse rescue mission.",
+      "canonical": "https://www.sandiegotrailcompany.com/contact/",
+      "robots": "index, follow",
+      "ogTitle": "Contact",
+      "ogType": "website",
+      "jsonLdTypes": [],
+      "fareharbor": [
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/"
+      ]
+    },
+    "/contact/privacy-policy/": {
+      "title": "Privacy Policy | San Diego Trail Company",
+      "description": "How San Diego Trail Company collects, uses, and protects your information when you use sandiegotrailcompany.com, contact us, or book a ride in Poway, CA.",
+      "canonical": "https://www.sandiegotrailcompany.com/contact/privacy-policy/",
+      "robots": "index, follow",
+      "ogTitle": "Privacy Policy",
+      "ogType": "website",
+      "jsonLdTypes": [],
+      "fareharbor": [
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/"
+      ]
+    },
+    "/contact/terms-of-service/": {
+      "title": "Terms of Service | San Diego Trail Company",
+      "description": "The terms that govern use of sandiegotrailcompany.com and participation in guided trail rides, lessons, camps, ranch stays, and events at San Diego Trail Company in Poway, CA.",
+      "canonical": "https://www.sandiegotrailcompany.com/contact/terms-of-service/",
+      "robots": "index, follow",
+      "ogTitle": "Terms of Service",
+      "ogType": "website",
+      "jsonLdTypes": [],
+      "fareharbor": [
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/"
+      ]
+    },
+    "/shop/": {
+      "title": "Gift Certificates – Give a Day at the Ranch in Poway, CA | San Diego Trail Company",
+      "description": "Give a San Diego Trail Company gift certificate — guided canyon trail rides, riding lessons, ranch stays, and kids camps in Poway, CA. Redeemable across everything we offer.",
+      "canonical": "https://www.sandiegotrailcompany.com/shop/",
+      "robots": "index, follow",
+      "ogTitle": "Gift Certificates – Give a Day at the Ranch in Poway, CA",
+      "ogType": "website",
+      "jsonLdTypes": ["Product"],
+      "fareharbor": [
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/"
+      ]
+    },
+    "/give-and-support/": {
+      "title": "Give & Support – Donate, Sponsor & Adopt Rescue Horses in Poway, CA | San Diego Trail Company",
+      "description": "Support our 501(c) nonprofit horse rescue and rehabilitation mission. Donate, become an individual or corporate member, sponsor a horse, or adopt a rehabilitated horse in Poway, CA.",
+      "canonical": "https://www.sandiegotrailcompany.com/give-and-support/",
+      "robots": "index, follow",
+      "ogTitle": "Give & Support – Donate, Sponsor & Adopt Rescue Horses in Poway, CA",
+      "ogType": "website",
+      "jsonLdTypes": ["NGO"],
+      "fareharbor": [
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/"
+      ]
+    },
+    "/landing/": {
+      "title": "Our Services | San Diego Trail Company | San Diego Trail Company",
+      "description": "Explore our offerings including horseback riding lessons, guided trail rides, kids camps, and a true dude ranch experience in Poway, CA.",
+      "canonical": "https://www.sandiegotrailcompany.com/landing/",
+      "robots": "index, follow",
+      "ogTitle": "Our Services | San Diego Trail Company",
+      "ogType": "website",
+      "jsonLdTypes": [],
+      "fareharbor": [
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/"
+      ]
+    },
+    "/events/matcha-on-ice/": {
+      "title": "Matcha on Ice × Rustic Ranch Horseback Rides | Poway, CA | San Diego Trail Company",
+      "description": "Meet us in the saddle on October 10, 2026. Enjoy a 15-minute horseback ride at Rustic Ranch following your Matcha on Ice pilates class in Poway, CA.",
+      "canonical": "https://www.sandiegotrailcompany.com/events/matcha-on-ice/",
+      "robots": "noindex, nofollow",
+      "ogTitle": "Matcha on Ice × Rustic Ranch Horseback Rides | Poway, CA",
+      "ogType": "website",
+      "jsonLdTypes": [],
+      "fareharbor": [
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/755487/calendar/2026/10/?flow=no&full-items=yes",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/755487/calendar/2026/10/?flow=no&full-items=yes",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/755487/calendar/2026/10/?flow=no&full-items=yes",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/755487/calendar/2026/10/?flow=no&full-items=yes"
+      ]
+    },
+    "/ride-and-learn/": {
+      "title": "Ride & Learn – Trail Rides, Horse Lessons, Kids Camps & Equus Coaching | San Diego Trail Company",
+      "description": "Book guided canyon trail rides, private horse riding lessons, youth ranch camps, and Equus coaching in Poway, CA. Small groups, experienced guides, all skill levels welcome.",
+      "canonical": "https://www.sandiegotrailcompany.com/ride-and-learn/",
+      "robots": "index, follow",
+      "ogTitle": "Ride & Learn – Trail Rides, Horse Lessons, Kids Camps & Equus Coaching",
+      "ogType": "website",
+      "jsonLdTypes": ["Service"],
+      "fareharbor": [
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/"
+      ]
+    },
+    "/ride-and-learn/horseback-riding/": {
+      "title": "Horseback Riding in San Diego – Guided Trail Rides & Lessons in Poway, CA | San Diego Trail Company",
+      "description": "Book horseback riding in San Diego County. Guided canyon trail rides in small groups of six or fewer, plus private and group riding lessons for all skill levels in Poway, CA.",
+      "canonical": "https://www.sandiegotrailcompany.com/ride-and-learn/horseback-riding/",
+      "robots": "index, follow",
+      "ogTitle": "Horseback Riding in San Diego – Guided Trail Rides & Lessons in Poway, CA",
+      "ogType": "website",
+      "jsonLdTypes": ["Service"],
+      "fareharbor": [
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/659635/?full-items=yes&flow=no",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/659635/?full-items=yes&flow=no",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/659635/?full-items=yes&flow=no",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/659635/?full-items=yes&flow=no",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/659635/?full-items=yes&flow=no",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/659635/?full-items=yes&flow=no"
+      ]
+    },
+    "/ride-and-learn/horse-boarding/": {
+      "title": "Horse Boarding at Poway Equestrian Center | San Diego Trail Company",
+      "description": "Full-care horse boarding in Poway, CA — 64 stalls, five arenas, 24/7 on-site staff, and direct Iron Mountain trail access. Presented by our affiliate, Poway Equestrian Center.",
+      "canonical": "https://www.sandiegotrailcompany.com/ride-and-learn/horse-boarding/",
+      "robots": "index, follow",
+      "ogTitle": "Horse Boarding at Poway Equestrian Center",
+      "ogType": "website",
+      "jsonLdTypes": ["Service"],
+      "fareharbor": [
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/"
+      ]
+    },
+    "/ride-and-learn/kids-camps/": {
+      "title": "Kids Summer Camp | San Diego Trail Company",
+      "description": "Camps at the Ranch: a hands-on week of horseback riding, horsemanship, and outdoor adventure for kids in Poway, CA. Small groups, experienced instructors, ages 6–17.",
+      "canonical": "https://www.sandiegotrailcompany.com/ride-and-learn/kids-camps/",
+      "robots": "index, follow",
+      "ogTitle": "Kids Summer Camp",
+      "ogType": "website",
+      "jsonLdTypes": ["Service"],
+      "fareharbor": [
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/71809/?full-items=yes&flow=31089",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/71809/?full-items=yes&flow=31089",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/71809/?full-items=yes&flow=31089"
+      ]
+    },
+    "/ride-and-learn/train-with-us/": {
+      "title": "Bring Your Training Program to Poway Equestrian Center | San Diego Trail Company",
+      "description": "Poway Equestrian Center has room for experienced trainers and clinicians. Barn stalls, pipe corrals, and multiple riding areas available for your training program in Poway, CA.",
+      "canonical": "https://www.sandiegotrailcompany.com/ride-and-learn/train-with-us/",
+      "robots": "index, follow",
+      "ogTitle": "Bring Your Training Program to Poway Equestrian Center",
+      "ogType": "website",
+      "jsonLdTypes": ["Service"],
+      "fareharbor": [
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/"
+      ]
+    },
+    "/ride-and-learn/equus-coaching/": {
+      "title": "Equus Coaching in San Diego – Equine-Assisted Personal Growth in Poway, CA | San Diego Trail Company",
+      "description": "Equus coaching in Poway, CA. Equine-assisted sessions for self-awareness, leadership, and emotional resilience — for individuals, groups, and corporate teams. No riding experience required.",
+      "canonical": "https://www.sandiegotrailcompany.com/ride-and-learn/equus-coaching/",
+      "robots": "index, follow",
+      "ogTitle": "Equus Coaching in San Diego – Equine-Assisted Personal Growth in Poway, CA",
+      "ogType": "website",
+      "jsonLdTypes": ["Service"],
+      "fareharbor": [
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/"
+      ]
+    },
+    "/stay-and-celebrate/": {
+      "title": "Stay & Celebrate – Ranch Stays, Birthday Parties, Weddings & Events in Poway, CA | San Diego Trail Company",
+      "description": "Book ranch-style vacation home stays, dude ranch experiences, kids birthday parties, country weddings, and corporate team-building retreats at San Diego Trail Company in Poway, CA.",
+      "canonical": "https://www.sandiegotrailcompany.com/stay-and-celebrate/",
+      "robots": "index, follow",
+      "ogTitle": "Stay & Celebrate – Ranch Stays, Birthday Parties, Weddings & Events in Poway, CA",
+      "ogType": "website",
+      "jsonLdTypes": ["Service"],
+      "fareharbor": [
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/"
+      ]
+    },
+    "/stay-and-celebrate/kids-birthday-party/": {
+      "title": "Kids Birthday Parties in San Diego – Pony Rides & Ranch Parties in Poway, CA | San Diego Trail Company",
+      "description": "Host a kids birthday party at our Poway ranch. Pony ride stations, themed ranch decorations, a dedicated party space, and room for up to 30 guests. Weekend dates available.",
+      "canonical": "https://www.sandiegotrailcompany.com/stay-and-celebrate/kids-birthday-party/",
+      "robots": "index, follow",
+      "ogTitle": "Kids Birthday Parties in San Diego – Pony Rides & Ranch Parties in Poway, CA",
+      "ogType": "website",
+      "jsonLdTypes": ["Service"],
+      "fareharbor": [
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/"
+      ]
+    },
+    "/stay-and-celebrate/corporate-retreats/": {
+      "title": "Corporate Retreats & Team Building in San Diego | San Diego Trail Company",
+      "description": "Horse-powered leadership retreats and team building in Poway, CA — 30 minutes from downtown San Diego. Half-day and full-day programs, facilitated debriefs, teams up to 40.",
+      "canonical": "https://www.sandiegotrailcompany.com/stay-and-celebrate/corporate-retreats/",
+      "robots": "index, follow",
+      "ogTitle": "Corporate Retreats & Team Building in San Diego",
+      "ogType": "website",
+      "jsonLdTypes": ["Service"],
+      "fareharbor": [
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/"
+      ]
+    },
+    "/stay-and-celebrate/ranch-experience/": {
+      "title": "The Ranch Experience – Dude Ranch Stays in Poway, CA | San Diego Trail Company",
+      "description": "Escape the city for a true dude ranch experience in Poway, CA. Ranch-style vacation home stays, horseback riding, and the full cowboy weekend in the San Diego backcountry.",
+      "canonical": "https://www.sandiegotrailcompany.com/stay-and-celebrate/ranch-experience/",
+      "robots": "index, follow",
+      "ogTitle": "The Ranch Experience – Dude Ranch Stays in Poway, CA",
+      "ogType": "website",
+      "jsonLdTypes": ["Service"],
+      "fareharbor": [
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/"
+      ]
+    },
+    "/stay-and-celebrate/san-diego-family-trip/": {
+      "title": "San Diego Family Trips – Horseback Riding & Ranch Days in Poway, CA | San Diego Trail Company",
+      "description": "Plan a San Diego family trip the kids will actually remember. Family horseback trail rides, ranch days, kids camps, and overnight ranch stays in Poway, CA — under an hour from downtown.",
+      "canonical": "https://www.sandiegotrailcompany.com/stay-and-celebrate/san-diego-family-trip/",
+      "robots": "index, follow",
+      "ogTitle": "San Diego Family Trips – Horseback Riding & Ranch Days in Poway, CA",
+      "ogType": "website",
+      "jsonLdTypes": ["Service"],
+      "fareharbor": [
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/"
+      ]
+    },
+    "/blog/": {
+      "title": "Journal | San Diego Trail Company",
+      "description": "Stories, guides, and news from San Diego Trail Company — trail rides, ranch life, and our horse rescue mission in Poway, CA.",
+      "canonical": "https://www.sandiegotrailcompany.com/blog/",
+      "robots": "index, follow",
+      "ogTitle": "Journal",
+      "ogType": "website",
+      "jsonLdTypes": [],
+      "fareharbor": [
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/"
+      ]
+    },
+    "/blog/first-guided-trail-ride/": {
+      "title": "What to Expect on Your First Guided Trail Ride",
+      "description": "Never been on a horse? Here's exactly how a ride at the ranch unfolds — from meeting your horse to that first wide-open view of the canyon.",
+      "canonical": "https://www.sandiegotrailcompany.com/blog/first-guided-trail-ride/",
+      "robots": "index, follow",
+      "ogTitle": "What to Expect on Your First Guided Trail Ride",
+      "ogType": "article",
+      "jsonLdTypes": ["BlogPosting"],
+      "fareharbor": [
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/"
+      ]
+    },
+    "/blog/golden-hour-canyon-rides/": {
+      "title": "Golden Hour in the Canyon: Why Sunset Is the Best Time to Ride",
+      "description": "There's a reason our sunset rides book out first. When the light goes long and amber over Poway's backcountry, the whole ranch changes.",
+      "canonical": "https://www.sandiegotrailcompany.com/blog/golden-hour-canyon-rides/",
+      "robots": "index, follow",
+      "ogTitle": "Golden Hour in the Canyon: Why Sunset Is the Best Time to Ride",
+      "ogType": "article",
+      "jsonLdTypes": ["BlogPosting"],
+      "fareharbor": [
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/"
+      ]
+    },
+    "/blog/rescue-rehab-retire-our-horses/": {
+      "title": "Rescue, Rehab, Retire: The Horses Behind Our Mission",
+      "description": "Many of the horses you'll meet at the ranch arrived with a hard story. Here's how our nonprofit gives them a second chance — and how you can help.",
+      "canonical": "https://www.sandiegotrailcompany.com/blog/rescue-rehab-retire-our-horses/",
+      "robots": "index, follow",
+      "ogTitle": "Rescue, Rehab, Retire: The Horses Behind Our Mission",
+      "ogType": "article",
+      "jsonLdTypes": ["BlogPosting"],
+      "fareharbor": [
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/"
+      ]
+    },
+    "/blog/rowdy-moms-two-year-anniversary-ranch-celebration/": {
+      "title": "A Little Ranch Adventure: Celebrate Rowdy Moms with San Diego Trail Company",
+      "description": "Rowdy Moms turns two on November 7 with an afternoon of friends, local makers, and a sunset sound bath at Rustic Ranch in Poway, plus an optional 15-minute…",
+      "canonical": "https://www.sandiegotrailcompany.com/blog/rowdy-moms-two-year-anniversary-ranch-celebration/",
+      "robots": "index, follow",
+      "ogTitle": "A Little Ranch Adventure: Celebrate Rowdy Moms with San Diego Trail Company",
+      "ogType": "article",
+      "jsonLdTypes": ["BlogPosting"],
+      "fareharbor": [
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/"
+      ]
+    },
+    "404": {
+      "title": "Page Not Found | San Diego Trail Company",
+      "description": "Experience Southern California's backcountry with guided horseback trail rides, boutique ranch stays, kids camps, equine coaching, and horse rescue in Poway, CA. Book your adventure today.",
+      "canonical": "https://www.sandiegotrailcompany.com/404/",
+      "robots": "index, follow",
+      "ogTitle": "Page Not Found",
+      "ogType": "website",
+      "jsonLdTypes": [],
+      "fareharbor": [
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/",
+        "https://fareharbor.com/embeds/book/powaytrailcompany/items/"
+      ]
+    }
+  }
+}
