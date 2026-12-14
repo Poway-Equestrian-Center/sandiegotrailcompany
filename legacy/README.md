@@ -10,5 +10,6 @@ or served. Each file is deleted once its contents have been ported, and that is 
 | `astro/config.yaml` | Site name, URL, default SEO metadata, GTM ID | `src/lib/config.ts` |
 | `astro/assets/favicons/` | favicon.ico, favicon.svg, apple-touch-icon.png | `src/app/` file conventions |
 | `astro/assets/images/` | Default OG image, Rowdy Moms OG image, unused template images | `src/assets/images/` |
+| `public/robots.txt` | robots.txt rules (the Astro build appended the `Sitemap:` line) | `src/app/robots.ts` (Next will not build with a `public/` file and a route on the same path; decision Q4) |
 
 The full Astro source (pages, layouts, components) is unchanged at tag `astro-final` and on `main`.
