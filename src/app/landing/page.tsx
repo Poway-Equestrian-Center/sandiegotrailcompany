@@ -44,8 +44,8 @@ export default function Page() {
           },
         ]}
         image={{
-          src: 'https://images.unsplash.com/photo-1553531580-652231e34e2c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwyfHxob3JzZWJhY2slMjBsZXNzb258ZW58MXx8fHwxNzgxNjI4MTEwfDA&ixlib=rb-4.1.0&q=80&w=1080',
-          alt: 'Horseback riding lessons',
+          src: '/images/marketing/camp-obstacle-cones.jpg',
+          alt: 'A young rider in a helmet on a chestnut horse in the riding arena',
         }}
         callToAction={{
           text: 'Get Info',
@@ -103,8 +103,8 @@ export default function Page() {
           },
         ]}
         image={{
-          src: 'https://images.unsplash.com/photo-1628043689405-b07db35be6b4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxraWRzJTIwaG9yc2V8ZW58MXx8fHwxNzgxNjI4MTEzfDA&ixlib=rb-4.1.0&q=80&w=1080',
-          alt: 'Kids having fun at horse camp',
+          src: '/images/marketing/camp-road-group.jpg',
+          alt: 'Young campers in helmets riding horses along a ranch road',
         }}
         callToAction={{
           text: 'View Camp Details',

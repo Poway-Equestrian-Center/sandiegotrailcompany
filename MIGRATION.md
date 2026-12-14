@@ -459,6 +459,9 @@ runs `npm ci`). So the site uses ESLint 9.39 with the Next.js recommended config
 (Horseback Riding Lessons) and `photo-1628043689405-b07db35be6b4` (Kids Summer Camp) return 404 from Unsplash,
 so both images are already broken on the live site. The port keeps the same URLs, so they stay broken. Fixing
 means choosing replacement photos, which is a content change for you to approve.
+_Fixed after Checkpoint 3, at the owner's request:_ both now use the ranch's own photos from `public/images/marketing/`
+(`camp-obstacle-cones.jpg` for lessons, `camp-road-group.jpg` for the camp), with new alt text. This is the one
+intended content difference from the Astro site on `/landing/`.
 
 ### Open questions (answered at Checkpoint 1)
 
@@ -583,6 +586,5 @@ only at build time; the only fix offered downgrades the plugin. Left as is.
 - **Speed.** Lighthouse performance is equal or better everywhere except mobile horseback-riding, which
   matches Astro when both are measured side by side but scores below the stored baseline (§9).
 - **Open items for the owner:**
-  - R13: replace the two dead Unsplash photos on `/landing/`.
   - R11: consent banner, if EU traffic matters.
   - The post-launch cleanup listed in LAUNCH.md.
