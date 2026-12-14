@@ -120,3 +120,56 @@ body {
     transform: none !important;
   }
 }
+
+/* ServiceCard photo slideshow (was a scoped <style> in ServiceCard.astro) */
+.carousel-fade {
+  animation-name: carouselFade;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+@keyframes carouselFade {
+  0% {
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  16% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* /events/matcha-on-ice/ palette (was a scoped <style> in events/matcha-on-ice.astro) */
+.bg-dusty-pink-subtle {
+  background-color: #fcf4f4;
+}
+.bg-dusty-pink-pill {
+  background-color: #f3dfdf;
+}
+.border-dusty-pink {
+  border-color: #d8a4a6;
+}
+.text-dusty-pink {
+  color: #b87b7e;
+}
+.btn-dusty-pink {
+  background-color: #c48b8e;
+  color: #ffffff;
+  transition: all 0.2s ease-in-out;
+}
+.btn-dusty-pink:hover {
+  background-color: #b3787b;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(196, 139, 142, 0.35);
+}
+.badge-pink {
+  background-color: #f5e4e5;
+  color: #9c5c60;
+  border: 1px solid #e5c3c5;
+}
