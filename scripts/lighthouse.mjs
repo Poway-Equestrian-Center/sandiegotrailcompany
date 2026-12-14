@@ -8,14 +8,25 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
-import { baseUrlArg } from './lib/routes.mjs';
+import { baseUrlArg, TRACKING_HOST_PATTERN } from './lib/routes.mjs';
 
 const require = createRequire(import.meta.url);
 const base = baseUrlArg('node scripts/lighthouse.mjs <baseUrl> [outJson] [runs=3]');
 const [, , , outJson, runsArg] = process.argv;
 const RUNS = Number(runsArg || 3);
 const PAGES = ['/', '/ride-and-learn/horseback-riding/'];
-const BLOCK = ['*googletagmanager.com*', '*google-analytics.com*', '*doubleclick.net*', '*googleadservices.com*'];
+// The hosts in TRACKING_HOST_PATTERN (lib/routes.mjs), as Lighthouse URL patterns.
+const BLOCK = [
+  '*googletagmanager.com*',
+  '*google-analytics.com*',
+  '*analytics.google.com*',
+  '*doubleclick.net*',
+  '*googleadservices.com*',
+  '*googlesyndication.com*',
+  '*google.com/pagead*',
+  '*google.com/ccm*',
+  '*google.com/rmkt*',
+];
 const CHROME = process.env.CHROME_PATH || require('playwright').chromium.executablePath();
 const CATEGORIES = {
   performance: 'performance',
@@ -36,13 +47,21 @@ function runOnce(url, formFactor) {
     '--output=json',
     '--output-path=stdout',
     `--only-categories=${Object.values(CATEGORIES).join(',')}`,
-    `--blocked-url-patterns=${BLOCK.join(',')}`,
+    // One flag per pattern: a comma-joined value is read as a single pattern and blocks nothing.
+    ...BLOCK.map((pattern) => `--blocked-url-patterns=${pattern}`),
     '--chrome-flags=--headless=new --no-sandbox',
     ...(formFactor === 'desktop' ? ['--preset=desktop'] : []),
   ];
   const lhr = JSON.parse(
     execFileSync('npx', args, { env: { ...process.env, CHROME_PATH: CHROME }, maxBuffer: 64 * 1024 * 1024 })
   );
+  // Refuse to report a run in which a Google tag host was requested: the scores would include third-party
+  // tags, and the hits would reach the live GA4 property and Google Ads.
+  const leaked = (lhr.audits['network-requests'].details?.items || [])
+    // Blocked requests are still listed, with statusCode -1 and nothing transferred.
+    .filter((item) => item.statusCode > 0 && TRACKING_HOST_PATTERN.test(item.url))
+    .map((item) => item.url);
+  if (leaked.length) throw new Error(`Google tag requests were not blocked:\n${leaked.slice(0, 5).join('\n')}`);
   return {
     ...Object.fromEntries(Object.entries(CATEGORIES).map(([k, id]) => [k, Math.round(lhr.categories[id].score * 100)])),
     lcpMs: Math.round(lhr.audits['largest-contentful-paint'].numericValue),
