@@ -31,6 +31,7 @@ It checks that:
 
 - every page answers 200
 - every legacy URL redirects in one hop with its query string
+- the bare domain redirects every URL to `www` in one hop
 - the GTM and SEO tags are right
 - page-view tracking works on in-site navigation
 

@@ -108,11 +108,13 @@ Open a pull request from `nextjs-rebuild` into `main` on GitHub, review it and m
 In the Vercel project, **Settings → Domains**:
 
 1. Add `www.sandiegotrailcompany.com` and make it the primary domain.
-2. Add `sandiegotrailcompany.com` and set it to **redirect to `www.sandiegotrailcompany.com`** (choose 301
-   or 308). That redirect keeps the path and query string, so `?gclid=` survives.
+2. Add `sandiegotrailcompany.com` and **connect it to the production deployment. Do not choose Vercel's
+   "Redirect to another domain".** The site itself redirects the apex to `www` (rules at the top of
+   `redirects()` in `next.config.ts`). Each apex URL goes to its final `www` page in a single 301 and keeps
+   the query string, legacy URLs included. Vercel's domain redirect would run first and turn every apex
+   legacy URL into two hops.
    - This changes one thing on purpose: today the apex serves a duplicate copy of every page with a 200.
      Every page's canonical already points at `www`, so redirecting the apex is what search engines expect.
-     If you'd rather keep the apex serving pages, add it without the redirect.
 
 Vercel then shows the DNS records each domain needs, usually:
 
@@ -136,18 +138,20 @@ Do not change anything else in Cloudflare: other records (email `MX`, `TXT` veri
 
 ```bash
 npm run verify -- https://www.sandiegotrailcompany.com
+node scripts/check-apex.mjs https://sandiegotrailcompany.com
 ```
 
 Plus these quick checks (`curl -sI` shows the status and `location` header):
 
-| Request                                                                       | Expect                                                 |
-| ----------------------------------------------------------------------------- | ------------------------------------------------------ |
-| `https://www.sandiegotrailcompany.com/`                                       | 200, `server: Vercel`                                  |
-| `https://sandiegotrailcompany.com/?gclid=TEST123`                             | redirect to `https://www.…/?gclid=TEST123`             |
-| `http://www.sandiegotrailcompany.com/`                                        | redirect to `https://www.…/`                           |
-| `https://www.sandiegotrailcompany.com/about`                                  | 308 to `/about/`                                       |
-| `https://www.sandiegotrailcompany.com/service-area/kids-camps/?gclid=TEST123` | one 301 to `/ride-and-learn/kids-camps/?gclid=TEST123` |
-| `https://www.sandiegotrailcompany.com/this-does-not-exist/`                   | 404 with the site's own 404 page                       |
+| Request                                                                       | Expect                                                              |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `https://www.sandiegotrailcompany.com/`                                       | 200, `server: Vercel`                                               |
+| `https://sandiegotrailcompany.com/?gclid=TEST123`                             | one 301 to `https://www.…/?gclid=TEST123`                           |
+| `https://sandiegotrailcompany.com/service-area/kids-camps?gclid=TEST123`      | one 301 to `https://www.…/ride-and-learn/kids-camps/?gclid=TEST123` |
+| `http://www.sandiegotrailcompany.com/`                                        | redirect to `https://www.…/`                                        |
+| `https://www.sandiegotrailcompany.com/about`                                  | 308 to `/about/`                                                    |
+| `https://www.sandiegotrailcompany.com/service-area/kids-camps/?gclid=TEST123` | one 301 to `/ride-and-learn/kids-camps/?gclid=TEST123`              |
+| `https://www.sandiegotrailcompany.com/this-does-not-exist/`                   | 404 with the site's own 404 page                                    |
 
 Tracking, in **Google Tag Assistant** on the live domain:
 

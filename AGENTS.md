@@ -23,14 +23,14 @@ All versions are pinned exactly in `package.json`.
 
 ## Quick reference
 
-| Command                   | Purpose                                                                  |
-| ------------------------- | ------------------------------------------------------------------------ |
-| `npm run dev`             | Dev server at http://localhost:3000                                      |
-| `npm run build`           | Production build (`.next/`)                                              |
-| `npm start`               | Serve the production build at http://localhost:3000                      |
-| `npm run check`           | ESLint + Prettier check + `tsc --noEmit`                                 |
-| `npm run fix`             | Auto-fix ESLint + Prettier issues                                        |
-| `npm run verify -- <url>` | Routes, redirects, page code and dataLayer checks against a running site |
+| Command                   | Purpose                                                                        |
+| ------------------------- | ------------------------------------------------------------------------------ |
+| `npm run dev`             | Dev server at http://localhost:3000                                            |
+| `npm run build`           | Production build (`.next/`)                                                    |
+| `npm start`               | Serve the production build at http://localhost:3000                            |
+| `npm run check`           | ESLint + Prettier check + `tsc --noEmit`                                       |
+| `npm run fix`             | Auto-fix ESLint + Prettier issues                                              |
+| `npm run verify -- <url>` | Routes, redirects, apex, page code and dataLayer checks against a running site |
 
 **Node.js:** 22.x.
 
@@ -49,6 +49,8 @@ All versions are pinned exactly in `package.json`.
 - **Every internal link goes through `~/components/common/Link`.** It uses `next/link` for client-side
   navigation. `PageViewTracker` pushes a `page_view` dataLayer event after each client-side navigation, and
   GTM's page-view tags depend on it. A raw `<a href="/…">` works, but it does a full page reload.
+- **The bare domain redirects to `www` in the app**, not in Vercel's domain settings: the host rules at the top
+  of `redirects()` send every apex URL, legacy ones included, to its final `www` page in one 301. Keep them first.
 - **Do not set `output: 'export'`** in `next.config.ts`. It disables `redirects()` and image optimization.
 - **Keep `trailingSlash: true` and `skipTrailingSlashRedirect: true`** with the normalization rules at the end
   of `redirects()`. Together they give every legacy URL exactly one hop (see the comments in `next.config.ts`).
@@ -186,7 +188,7 @@ After any change:
 
 1. `npm run check` passes.
 2. `npm run build` succeeds.
-3. `npm start`, then `npm run verify -- http://localhost:3000`. All four checks must pass. A new page also
+3. `npm start`, then `npm run verify -- http://localhost:3000`. All five checks must pass. A new page also
    needs adding to `ROUTES` in `scripts/lib/routes.mjs` and to `STATIC_PATHS` in `src/lib/sitemap.ts`.
    `check-head` compares SEO tags with `scripts/baseline/astro-pages.json`: when you change a title,
    description or booking link on purpose, update that page's entry in the same commit.

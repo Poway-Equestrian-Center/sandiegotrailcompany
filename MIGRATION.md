@@ -571,6 +571,10 @@ only at build time; the only fix offered downgrades the plugin. Left as is.
 - **Same site.** All 26 pages and the 404 have identical visible text, links, alt text and SEO tags (the
   intended exceptions are listed above). Screenshots at 1440 and 390 px match the Astro build in height
   everywhere, with at most 0.35% of pixels different.
+- **Apex to www (decided after Checkpoint 3).** `sandiegotrailcompany.com` now 301s to `www`, which it didn't
+  on the Astro site. The rules live in `next.config.ts` so each apex URL reaches its final page in one hop;
+  `scripts/check-apex.mjs` covers 124 URLs. Requests for `/_next/*` on the apex are not redirected (Next
+  serves those before redirects run), which nothing links to.
 - **Every URL keeps working.** 25 pages answer 200, and 66 legacy rules redirect in a single 301 that keeps
   `gclid` and UTM parameters. The sitemaps, `robots.txt` and the Bing verification file are in place.
 - **Tracking.** GTM, consent defaults and the `<noscript>` fallback are unchanged. A `page_view` event covers
