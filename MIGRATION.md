@@ -430,6 +430,8 @@ the final PR. I'll update it to Next's `build` + `lint` on the branch so the PR 
 **R7: 404 behaviour.** Today the 404 page renders with `index, follow` and a canonical of `/404/`; Cloudflare
 serves it with status 404 for misses. Next's `not-found.tsx` returns 404 and adds `noindex` automatically.
 I'll drop the bogus canonical. This is an improvement, not a regression, but it differs in view-source.
+_Done in Phase 3:_ no canonical or og:url, `noindex, follow`. Without explicit nulls the root layout's
+homepage canonical would have applied to every 404.
 
 **R8: header active state and client nav.** The Astro header computes `aria-current` and active colours on the
 server per page. With client-side navigation the header persists across routes, so active state must come
@@ -451,6 +453,11 @@ it only because Google Ads EU/EEA traffic requires a real CMP; if you only targe
 jsx-a11y plugins only support ESLint up to 9, and forcing 10 makes `npm ci` fail on peer dependencies (Vercel
 runs `npm ci`). So the site uses ESLint 9.39 with the Next.js recommended config plus the Astro site's own rules.
 
+**R13: two Unsplash photos on `/landing/` are gone (pre-existing).** `photo-1553531580-652231e34e2c`
+(Horseback Riding Lessons) and `photo-1628043689405-b07db35be6b4` (Kids Summer Camp) return 404 from Unsplash,
+so both images are already broken on the live site. The port keeps the same URLs, so they stay broken. Fixing
+means choosing replacement photos, which is a content change for you to approve.
+
 ### Open questions (answered at Checkpoint 1)
 
 - **Q1 (blog):** The blog is live today (5 URLs, in sitemap and nav, redirect target). Port it **live and
@@ -467,3 +474,51 @@ runs `npm ci`). So the site uses ESLint 9.39 with the Next.js recommended config
 - **Q6 (branch):** This cloud session was assigned a working branch `claude/festive-babbage-8svg1n`. Your brief
   says all work goes on `nextjs-rebuild`, so I'll use `nextjs-rebuild` (created from `main` in step 6) and won't
   push anything to the session branch. Tell me if you want otherwise.
+
+---
+
+## 8. Phase 3 notes
+
+What the port found or did differently from the plan above.
+
+**Redirects.** A second trap after R1: Next appends `(?:/)?` to every `source` pattern, so the add-slash
+normalizer also matched `/about/` and redirected it to itself (`ERR_TOO_MANY_REDIRECTS`). The pattern now ends
+with a `(?!/)` lookahead. `scripts/check-redirects.mjs` passes 132/132 against the full build (66 rules, each
+with and without `?gclid=TEST123&utm_source=google&utm_medium=cpc`), and all 25 routes answer 200 with no
+redirect.
+
+**Head order.** React 19 hoists `<meta>`, `<title>` and `<link>` and places inline `<script>` elements after
+them, so in the HTML the consent default and GTM loader come after the metadata tags, not right after the
+viewport as in Astro. They are still the first scripts in `<head>`, consent before GTM, and run before any
+Next.js chunk. `next/script` with `beforeInteractive` was rejected: in the App Router it defers inline code
+to the client runtime.
+
+**Contact form.** Same web3forms key as the live site (the access key is public by design). It can be
+overridden with `NEXT_PUBLIC_WEB3FORMS_KEY`; no environment variable is needed for launch.
+
+**Scoped `<style>` blocks** (ServiceCard carousel, matcha-on-ice palette, share bar, post body) moved to
+`globals.css` with unchanged selectors. They are unlayered, so, as before, they win over Tailwind utilities.
+
+**Images.** AstroWind's `Image` emitted the original `public/` files (and rewrote Unsplash URLs); the port uses
+`next/image` with the same layout styles, so boxes are the same size and the files are resized and converted
+to WebP/AVIF. The two matcha-on-ice photos (1 MB PNGs) and the blog featured images also go through
+`next/image`. CSS background images are unchanged (R4).
+
+**Blog.** Posts are untouched in `src/data/post`. A gray-matter + zod loader replaces the content collection
+with the same schema. Bodies render through `next-mdx-remote` with the plugins Astro applied by default (GFM,
+smartypants, heading ids); visible text matches the Astro build exactly. The MDX `import` lines point at
+`.astro` components, so they are dropped at render time and the React versions are supplied instead.
+Journal pages 2+ (`/blog/2/`…) share the `[slug]` segment with posts because Next allows one dynamic name per
+level; with 4 posts there is only page 1 today. OG image tags now give each image's real size (Astro
+reported 1200×626 for images it never resized).
+
+**Sitemap.** `/sitemap-index.xml` is byte-identical to Astro's. `/sitemap-0.xml` lists Astro's 25 URLs except `/service-area/horse-boarding/` (now a 301), so 24, as planned. `/sitemap.xml` has the same list. Pages are listed in
+`src/lib/sitemap.ts`; new pages must be added there.
+
+**Verification during the port.** For every page: visible text, link targets, image alts and aria-labels
+compared with the Astro build (identical on all 26 pages); title, description, canonical, robots, og:title,
+og:type and JSON-LD compared (identical, except the OG image URL and the 404 changes above); FareHarbor links
+per page (105, same as Astro, all tagged); full-page screenshots at 1440 and 390 px against the baseline
+(same page heights everywhere; under 0.1% of pixels differ on all but one, from image resampling and sub-pixel
+text; the most is 0.35% on the mobile shot of `/blog/rescue-rehab-retire-our-horses/`, the featured photo
+resampled by `next/image`).
