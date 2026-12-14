@@ -95,7 +95,7 @@ Use GTM **Preview** with the Vercel preview URL to check the tags before publish
 
 ## Step 4: Merge the pull request (you)
 
-I open the pull request from `nextjs-rebuild` into `main` when you ask. You review and merge it. On merge:
+Open a pull request from `nextjs-rebuild` into `main` on GitHub, review it and merge it. On merge:
 
 - **Vercel** builds `main` as production. Check that the build is green and the production URL
   (`<project>.vercel.app`) serves the site.
