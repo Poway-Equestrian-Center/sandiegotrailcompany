@@ -1,4 +1,9 @@
-dist
+.next
+out
 node_modules
 .github
 .changeset
+legacy
+package-lock.json
+next-env.d.ts
+public

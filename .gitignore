@@ -1,6 +1,11 @@
 # build output
+.next/
+out/
 dist/
 .output/
+next-env.d.ts
+*.tsbuildinfo
+.vercel
 
 # dependencies
 node_modules/
@@ -21,6 +26,5 @@ pnpm-debug.log*
 
 pnpm-lock.yaml
 
-.astro
 # Figma Make source + relocated AstroWind demo (reference only)
 figma-make-reference/

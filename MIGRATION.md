@@ -11,66 +11,66 @@ site (27 HTML pages, `dist/`). Nothing has been committed, tagged or pushed yet.
 
 ## Decisions (Checkpoint 1)
 
-| # | Decision |
-| --- | --- |
-| Q1 | The blog stays **live**: `/blog/` and all 4 posts, same slugs, dates, pagination and search. |
-| Q2 | Tracking approach **(b)**: `page_view` dataLayer event on client-side route changes, none on first load; internal links use `next/link`. |
-| Q3 | Fonts: DM Sans and Cormorant Garamond self-hosted with `next/font/google`. |
-| Q4 | `public/robots.txt` moves to `legacy/` and `app/robots.ts` serves the same content. |
-| Q5 | `/landing/` keeps its current double title suffix ("Our Services \| San Diego Trail Company \| San Diego Trail Company") for parity. |
-| Q6 | All work goes on `nextjs-rebuild`. The session branch is not used. |
+| #   | Decision                                                                                                                                 |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Q1  | The blog stays **live**: `/blog/` and all 4 posts, same slugs, dates, pagination and search.                                             |
+| Q2  | Tracking approach **(b)**: `page_view` dataLayer event on client-side route changes, none on first load; internal links use `next/link`. |
+| Q3  | Fonts: DM Sans and Cormorant Garamond self-hosted with `next/font/google`.                                                               |
+| Q4  | `public/robots.txt` moves to `legacy/` and `app/robots.ts` serves the same content.                                                      |
+| Q5  | `/landing/` keeps its current double title suffix ("Our Services \| San Diego Trail Company \| San Diego Trail Company") for parity.     |
+| Q6  | All work goes on `nextjs-rebuild`. The session branch is not used.                                                                       |
 
 ## 1. Route inventory
 
 ### 1.1 Check against the route list in the brief
 
-| Result | Detail |
-| --- | --- |
-| Listed and present | All 22 page routes in the brief exist in `src/pages/` and build to HTML. |
-| **Present but not in the list** | None as a page source file. But the blog route `blog/[...slug]` builds **4 live posts** (see 1.3). |
-| Listed but absent | None. |
-| **Listed as a page, but it is a redirect** | `/service-area/horse-boarding/` is `Astro.redirect(..., 301)`. In static output Astro can't send a 301, so it builds a `200` HTML page with `<meta http-equiv="refresh" content="0;url=/ride-and-learn/horse-boarding/">`, `noindex`, and a canonical pointing at the target. It's also listed in the current sitemap. |
-| Not a page, but a URL that must keep working | `/sitemap-index.xml`, `/sitemap-0.xml`, `/robots.txt`, `/BingSiteAuth.xml`, everything under `/images/` and `/videos/`. |
-| No RSS feed exists | `@astrojs/rss` is installed but there is no `rss.xml` page. The only RSS references are in the unused AstroWind `navigation.ts` and `widgets/Header.astro`. Nothing to port. |
+| Result                                       | Detail                                                                                                                                                                                                                                                                                                                 |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Listed and present                           | All 22 page routes in the brief exist in `src/pages/` and build to HTML.                                                                                                                                                                                                                                               |
+| **Present but not in the list**              | None as a page source file. But the blog route `blog/[...slug]` builds **4 live posts** (see 1.3).                                                                                                                                                                                                                     |
+| Listed but absent                            | None.                                                                                                                                                                                                                                                                                                                  |
+| **Listed as a page, but it is a redirect**   | `/service-area/horse-boarding/` is `Astro.redirect(..., 301)`. In static output Astro can't send a 301, so it builds a `200` HTML page with `<meta http-equiv="refresh" content="0;url=/ride-and-learn/horse-boarding/">`, `noindex`, and a canonical pointing at the target. It's also listed in the current sitemap. |
+| Not a page, but a URL that must keep working | `/sitemap-index.xml`, `/sitemap-0.xml`, `/robots.txt`, `/BingSiteAuth.xml`, everything under `/images/` and `/videos/`.                                                                                                                                                                                                |
+| No RSS feed exists                           | `@astrojs/rss` is installed but there is no `rss.xml` page. The only RSS references are in the unused AstroWind `navigation.ts` and `widgets/Header.astro`. Nothing to port.                                                                                                                                           |
 
 ### 1.2 Route table
 
 Titles, canonicals and robots are taken from the built Astro HTML and are the targets for the Phase 4
 view-source check. The canonical is always `https://www.sandiegotrailcompany.com` + the path.
 
-| URL | Source file | Next.js route | Title as rendered today | Robots |
-| --- | --- | --- | --- | --- |
-| `/` | `src/pages/index.astro` | `app/page.tsx` | San Diego Trail Company – Guided Trail Rides, Ranch Stays & Equine Programs in Poway, CA (default, no template) | index, follow |
-| `/about/` | `about.astro` | `app/about/page.tsx` | About Us – Our Story \| SDTC | index, follow |
-| `/contact/` | `contact.astro` | `app/contact/page.tsx` | Contact \| SDTC | index, follow |
-| `/contact/privacy-policy/` | `contact/privacy-policy.astro` | `app/contact/privacy-policy/page.tsx` | Privacy Policy \| SDTC | index, follow |
-| `/contact/terms-of-service/` | `contact/terms-of-service.astro` | `app/contact/terms-of-service/page.tsx` | Terms of Service \| SDTC | index, follow |
-| `/shop/` | `shop.astro` | `app/shop/page.tsx` | Gift Certificates – Give a Day at the Ranch in Poway, CA \| SDTC | index, follow |
-| `/give-and-support/` | `give-and-support.astro` | `app/give-and-support/page.tsx` | Give & Support – Donate, Sponsor & Adopt Rescue Horses in Poway, CA \| SDTC | index, follow |
-| `/landing/` | `landing/index.astro` | `app/landing/page.tsx` | Our Services \| SDTC \| SDTC (**double suffix today**, see 7) | index, follow |
-| `/events/matcha-on-ice/` | `events/matcha-on-ice.astro` | `app/events/matcha-on-ice/page.tsx` | Matcha on Ice × Rustic Ranch Horseback Rides \| Poway, CA \| SDTC | **noindex, nofollow**; excluded from sitemap; `Disallow` in robots.txt |
-| `/ride-and-learn/` | `ride-and-learn.astro` | `app/ride-and-learn/page.tsx` | Ride & Learn – Trail Rides, Horse Lessons, Kids Camps & Equus Coaching \| SDTC | index, follow |
-| `/ride-and-learn/horseback-riding/` | `ride-and-learn/horseback-riding.astro` | `app/ride-and-learn/horseback-riding/page.tsx` | Horseback Riding in San Diego – Guided Trail Rides & Lessons in Poway, CA \| SDTC | index, follow |
-| `/ride-and-learn/horse-boarding/` | `ride-and-learn/horse-boarding.astro` | `app/ride-and-learn/horse-boarding/page.tsx` | Horse Boarding at Poway Equestrian Center \| SDTC | index, follow |
-| `/ride-and-learn/kids-camps/` | `ride-and-learn/kids-camps.astro` | `app/ride-and-learn/kids-camps/page.tsx` | Kids Summer Camp \| SDTC | index, follow |
-| `/ride-and-learn/train-with-us/` | `ride-and-learn/train-with-us.astro` | `app/ride-and-learn/train-with-us/page.tsx` | Bring Your Training Program to Poway Equestrian Center \| SDTC | index, follow |
-| `/ride-and-learn/equus-coaching/` | `ride-and-learn/equus-coaching.astro` | `app/ride-and-learn/equus-coaching/page.tsx` | Equus Coaching in San Diego – Equine-Assisted Personal Growth in Poway, CA \| SDTC | index, follow |
-| `/stay-and-celebrate/` | `stay-and-celebrate.astro` | `app/stay-and-celebrate/page.tsx` | Stay & Celebrate – Ranch Stays, Birthday Parties, Weddings & Events in Poway, CA \| SDTC | index, follow |
-| `/stay-and-celebrate/kids-birthday-party/` | `stay-and-celebrate/kids-birthday-party.astro` | `app/stay-and-celebrate/kids-birthday-party/page.tsx` | Kids Birthday Parties in San Diego – Pony Rides & Ranch Parties in Poway, CA \| SDTC | index, follow |
-| `/stay-and-celebrate/corporate-retreats/` | `stay-and-celebrate/corporate-retreats.astro` | `app/stay-and-celebrate/corporate-retreats/page.tsx` | Corporate Retreats & Team Building in San Diego \| SDTC | index, follow |
-| `/stay-and-celebrate/ranch-experience/` | `stay-and-celebrate/ranch-experience.astro` | `app/stay-and-celebrate/ranch-experience/page.tsx` | The Ranch Experience – Dude Ranch Stays in Poway, CA \| SDTC | index, follow |
-| `/stay-and-celebrate/san-diego-family-trip/` | `stay-and-celebrate/san-diego-family-trip.astro` | `app/stay-and-celebrate/san-diego-family-trip/page.tsx` | San Diego Family Trips – Horseback Riding & Ranch Days in Poway, CA \| SDTC | index, follow |
-| `/service-area/horse-boarding/` | `service-area/horse-boarding.astro` (meta refresh) | **`redirects()` entry, real 301** → `/ride-and-learn/horse-boarding/` (both forms). No page file. | — | — |
-| `/blog/` | `blog/[...page].astro` | `app/blog/page.tsx` (+ `app/blog/page/[n]` only if >9 posts, see 1.3) | Journal \| SDTC | index, follow |
-| `/blog/first-guided-trail-ride/` | `src/data/post/first-guided-trail-ride.md` | `app/blog/[slug]/page.tsx` + `generateStaticParams` | What to Expect on Your First Guided Trail Ride (no suffix, by length rule) | index, follow |
-| `/blog/golden-hour-canyon-rides/` | `…/golden-hour-canyon-rides.md` | same | Golden Hour in the Canyon: Why Sunset Is the Best Time to Ride | index, follow |
-| `/blog/rescue-rehab-retire-our-horses/` | `…/rescue-rehab-retire-our-horses.md` | same | Rescue, Rehab, Retire: The Horses Behind Our Mission | index, follow |
-| `/blog/rowdy-moms-two-year-anniversary-ranch-celebration/` | `…/rowdy-moms-…-celebration.mdx` | same | A Little Ranch Adventure: Celebrate Rowdy Moms with San Diego Trail Company | index, follow |
-| 404 | `404.astro` | `app/not-found.tsx` | Page Not Found \| SDTC | today: index, follow; canonical `/404/` (see 7) |
-| `/sitemap-index.xml` | `@astrojs/sitemap` | `app/sitemap-index.xml/route.ts` (static route handler) | — | — |
-| `/sitemap-0.xml` | `@astrojs/sitemap` | `app/sitemap-0.xml/route.ts` (static), or `app/sitemap.ts` + a rewrite | — | — |
-| `/robots.txt` | `public/robots.txt`, rewritten at build by the AstroWind integration to append `Sitemap:` | `app/robots.ts` (and remove `public/robots.txt` from serving, see 4) | — | — |
-| `/BingSiteAuth.xml` | `public/` | `public/` (unchanged) | — | — |
+| URL                                                        | Source file                                                                               | Next.js route                                                                                     | Title as rendered today                                                                                         | Robots                                                                 |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `/`                                                        | `src/pages/index.astro`                                                                   | `app/page.tsx`                                                                                    | San Diego Trail Company – Guided Trail Rides, Ranch Stays & Equine Programs in Poway, CA (default, no template) | index, follow                                                          |
+| `/about/`                                                  | `about.astro`                                                                             | `app/about/page.tsx`                                                                              | About Us – Our Story \| SDTC                                                                                    | index, follow                                                          |
+| `/contact/`                                                | `contact.astro`                                                                           | `app/contact/page.tsx`                                                                            | Contact \| SDTC                                                                                                 | index, follow                                                          |
+| `/contact/privacy-policy/`                                 | `contact/privacy-policy.astro`                                                            | `app/contact/privacy-policy/page.tsx`                                                             | Privacy Policy \| SDTC                                                                                          | index, follow                                                          |
+| `/contact/terms-of-service/`                               | `contact/terms-of-service.astro`                                                          | `app/contact/terms-of-service/page.tsx`                                                           | Terms of Service \| SDTC                                                                                        | index, follow                                                          |
+| `/shop/`                                                   | `shop.astro`                                                                              | `app/shop/page.tsx`                                                                               | Gift Certificates – Give a Day at the Ranch in Poway, CA \| SDTC                                                | index, follow                                                          |
+| `/give-and-support/`                                       | `give-and-support.astro`                                                                  | `app/give-and-support/page.tsx`                                                                   | Give & Support – Donate, Sponsor & Adopt Rescue Horses in Poway, CA \| SDTC                                     | index, follow                                                          |
+| `/landing/`                                                | `landing/index.astro`                                                                     | `app/landing/page.tsx`                                                                            | Our Services \| SDTC \| SDTC (**double suffix today**, see 7)                                                   | index, follow                                                          |
+| `/events/matcha-on-ice/`                                   | `events/matcha-on-ice.astro`                                                              | `app/events/matcha-on-ice/page.tsx`                                                               | Matcha on Ice × Rustic Ranch Horseback Rides \| Poway, CA \| SDTC                                               | **noindex, nofollow**; excluded from sitemap; `Disallow` in robots.txt |
+| `/ride-and-learn/`                                         | `ride-and-learn.astro`                                                                    | `app/ride-and-learn/page.tsx`                                                                     | Ride & Learn – Trail Rides, Horse Lessons, Kids Camps & Equus Coaching \| SDTC                                  | index, follow                                                          |
+| `/ride-and-learn/horseback-riding/`                        | `ride-and-learn/horseback-riding.astro`                                                   | `app/ride-and-learn/horseback-riding/page.tsx`                                                    | Horseback Riding in San Diego – Guided Trail Rides & Lessons in Poway, CA \| SDTC                               | index, follow                                                          |
+| `/ride-and-learn/horse-boarding/`                          | `ride-and-learn/horse-boarding.astro`                                                     | `app/ride-and-learn/horse-boarding/page.tsx`                                                      | Horse Boarding at Poway Equestrian Center \| SDTC                                                               | index, follow                                                          |
+| `/ride-and-learn/kids-camps/`                              | `ride-and-learn/kids-camps.astro`                                                         | `app/ride-and-learn/kids-camps/page.tsx`                                                          | Kids Summer Camp \| SDTC                                                                                        | index, follow                                                          |
+| `/ride-and-learn/train-with-us/`                           | `ride-and-learn/train-with-us.astro`                                                      | `app/ride-and-learn/train-with-us/page.tsx`                                                       | Bring Your Training Program to Poway Equestrian Center \| SDTC                                                  | index, follow                                                          |
+| `/ride-and-learn/equus-coaching/`                          | `ride-and-learn/equus-coaching.astro`                                                     | `app/ride-and-learn/equus-coaching/page.tsx`                                                      | Equus Coaching in San Diego – Equine-Assisted Personal Growth in Poway, CA \| SDTC                              | index, follow                                                          |
+| `/stay-and-celebrate/`                                     | `stay-and-celebrate.astro`                                                                | `app/stay-and-celebrate/page.tsx`                                                                 | Stay & Celebrate – Ranch Stays, Birthday Parties, Weddings & Events in Poway, CA \| SDTC                        | index, follow                                                          |
+| `/stay-and-celebrate/kids-birthday-party/`                 | `stay-and-celebrate/kids-birthday-party.astro`                                            | `app/stay-and-celebrate/kids-birthday-party/page.tsx`                                             | Kids Birthday Parties in San Diego – Pony Rides & Ranch Parties in Poway, CA \| SDTC                            | index, follow                                                          |
+| `/stay-and-celebrate/corporate-retreats/`                  | `stay-and-celebrate/corporate-retreats.astro`                                             | `app/stay-and-celebrate/corporate-retreats/page.tsx`                                              | Corporate Retreats & Team Building in San Diego \| SDTC                                                         | index, follow                                                          |
+| `/stay-and-celebrate/ranch-experience/`                    | `stay-and-celebrate/ranch-experience.astro`                                               | `app/stay-and-celebrate/ranch-experience/page.tsx`                                                | The Ranch Experience – Dude Ranch Stays in Poway, CA \| SDTC                                                    | index, follow                                                          |
+| `/stay-and-celebrate/san-diego-family-trip/`               | `stay-and-celebrate/san-diego-family-trip.astro`                                          | `app/stay-and-celebrate/san-diego-family-trip/page.tsx`                                           | San Diego Family Trips – Horseback Riding & Ranch Days in Poway, CA \| SDTC                                     | index, follow                                                          |
+| `/service-area/horse-boarding/`                            | `service-area/horse-boarding.astro` (meta refresh)                                        | **`redirects()` entry, real 301** → `/ride-and-learn/horse-boarding/` (both forms). No page file. | —                                                                                                               | —                                                                      |
+| `/blog/`                                                   | `blog/[...page].astro`                                                                    | `app/blog/page.tsx` (+ `app/blog/page/[n]` only if >9 posts, see 1.3)                             | Journal \| SDTC                                                                                                 | index, follow                                                          |
+| `/blog/first-guided-trail-ride/`                           | `src/data/post/first-guided-trail-ride.md`                                                | `app/blog/[slug]/page.tsx` + `generateStaticParams`                                               | What to Expect on Your First Guided Trail Ride (no suffix, by length rule)                                      | index, follow                                                          |
+| `/blog/golden-hour-canyon-rides/`                          | `…/golden-hour-canyon-rides.md`                                                           | same                                                                                              | Golden Hour in the Canyon: Why Sunset Is the Best Time to Ride                                                  | index, follow                                                          |
+| `/blog/rescue-rehab-retire-our-horses/`                    | `…/rescue-rehab-retire-our-horses.md`                                                     | same                                                                                              | Rescue, Rehab, Retire: The Horses Behind Our Mission                                                            | index, follow                                                          |
+| `/blog/rowdy-moms-two-year-anniversary-ranch-celebration/` | `…/rowdy-moms-…-celebration.mdx`                                                          | same                                                                                              | A Little Ranch Adventure: Celebrate Rowdy Moms with San Diego Trail Company                                     | index, follow                                                          |
+| 404                                                        | `404.astro`                                                                               | `app/not-found.tsx`                                                                               | Page Not Found \| SDTC                                                                                          | today: index, follow; canonical `/404/` (see 7)                        |
+| `/sitemap-index.xml`                                       | `@astrojs/sitemap`                                                                        | `app/sitemap-index.xml/route.ts` (static route handler)                                           | —                                                                                                               | —                                                                      |
+| `/sitemap-0.xml`                                           | `@astrojs/sitemap`                                                                        | `app/sitemap-0.xml/route.ts` (static), or `app/sitemap.ts` + a rewrite                            | —                                                                                                               | —                                                                      |
+| `/robots.txt`                                              | `public/robots.txt`, rewritten at build by the AstroWind integration to append `Sitemap:` | `app/robots.ts` (and remove `public/robots.txt` from serving, see 4)                              | —                                                                                                               | —                                                                      |
+| `/BingSiteAuth.xml`                                        | `public/`                                                                                 | `public/` (unchanged)                                                                             | —                                                                                                               | —                                                                      |
 
 (SDTC = "San Diego Trail Company")
 
@@ -96,45 +96,45 @@ won't build it as disabled unless you confirm. See open question Q1.
 
 ### 2.1 Layouts
 
-| Astro | Used by | React equivalent |
-| --- | --- | --- |
-| `layouts/Layout.astro` (html/head/body, consent, GTM, fonts, favicons, metadata) | everything via SiteLayout | `app/layout.tsx` (root layout) |
-| `layouts/SiteLayout.astro` (skip link + sdtc Header + `<main>` + sdtc Footer) | all 26 pages + 404 | also `app/layout.tsx`: every route uses it, so it doesn't need to be a separate layout |
-| `layouts/PageLayout.astro`, `LandingLayout.astro`, `MarkdownLayout.astro` | **nothing** (AstroWind template) | dropped |
+| Astro                                                                            | Used by                          | React equivalent                                                                       |
+| -------------------------------------------------------------------------------- | -------------------------------- | -------------------------------------------------------------------------------------- |
+| `layouts/Layout.astro` (html/head/body, consent, GTM, fonts, favicons, metadata) | everything via SiteLayout        | `app/layout.tsx` (root layout)                                                         |
+| `layouts/SiteLayout.astro` (skip link + sdtc Header + `<main>` + sdtc Footer)    | all 26 pages + 404               | also `app/layout.tsx`: every route uses it, so it doesn't need to be a separate layout |
+| `layouts/PageLayout.astro`, `LandingLayout.astro`, `MarkdownLayout.astro`        | **nothing** (AstroWind template) | dropped                                                                                |
 
 ### 2.2 Site components (port exactly)
 
-| Astro | React | Notes |
-| --- | --- | --- |
-| `sdtc/Header.astro` | `components/sdtc/Header.tsx` (server) + `components/sdtc/MobileNavToggle.tsx` (`"use client"`) | Active-link state now comes from `usePathname()`, so the nav list moves into a small client component, or the active state is set in CSS. Keep the markup, inline styles and ids identical. The scroll handler sets the same background in both branches and only toggles shadow and border. Port it as-is in the client component. |
-| `sdtc/Footer.astro` | `components/sdtc/Footer.tsx` (server) + `components/sdtc/CurrentYear.tsx` (`"use client"`) | The year script is kept as a tiny client island so the year stays current without a rebuild. |
-| `sdtc/ServiceCard.astro` | `components/sdtc/ServiceCard.tsx` (server) | The scoped `<style>` (carousel keyframes) moves to the global CSS file. |
+| Astro                    | React                                                                                          | Notes                                                                                                                                                                                                                                                                                                                               |
+| ------------------------ | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sdtc/Header.astro`      | `components/sdtc/Header.tsx` (server) + `components/sdtc/MobileNavToggle.tsx` (`"use client"`) | Active-link state now comes from `usePathname()`, so the nav list moves into a small client component, or the active state is set in CSS. Keep the markup, inline styles and ids identical. The scroll handler sets the same background in both branches and only toggles shadow and border. Port it as-is in the client component. |
+| `sdtc/Footer.astro`      | `components/sdtc/Footer.tsx` (server) + `components/sdtc/CurrentYear.tsx` (`"use client"`)     | The year script is kept as a tiny client island so the year stays current without a rebuild.                                                                                                                                                                                                                                        |
+| `sdtc/ServiceCard.astro` | `components/sdtc/ServiceCard.tsx` (server)                                                     | The scoped `<style>` (carousel keyframes) moves to the global CSS file.                                                                                                                                                                                                                                                             |
 
 ### 2.3 AstroWind pieces that are actually used (port)
 
 Only 6 widgets are used, all by 6 pages: `landing`, `shop`, `kids-birthday-party`, `ranch-experience`,
 `san-diego-family-trip`. Everything else is hand-written page markup.
 
-| Astro | Used by | React |
-| --- | --- | --- |
-| `widgets/Hero.astro` | shop, kids-birthday-party, ranch-experience, san-diego-family-trip | `components/widgets/Hero.tsx` |
-| `widgets/HeroText.astro` | landing | `components/widgets/HeroText.tsx` |
-| `widgets/Content.astro` | landing, shop, the 3 stay-and-celebrate subpages | `components/widgets/Content.tsx` |
-| `widgets/Steps.astro` | shop, kids-birthday-party | `components/widgets/Steps.tsx` |
-| `widgets/FAQs.astro` | shop, 3 stay-and-celebrate subpages | `components/widgets/FAQs.tsx` |
-| `widgets/CallToAction.astro` | shop, 3 stay-and-celebrate subpages | `components/widgets/CallToAction.tsx` |
-| `ui/Button.astro`, `ui/Headline.astro`, `ui/WidgetWrapper.astro`, `ui/Timeline.astro` | the widgets above | `components/ui/*.tsx` |
-| `common/Image.astro` (astro:assets + unpic) | Hero, Content, Steps | `components/common/Image.tsx` wrapping `next/image`, with `images.unsplash.com` in `remotePatterns` |
-| `blog/PostShare.astro` (share bar + client script) | blog post page | `components/blog/PostShare.tsx` (`"use client"`) |
-| `blog/PostCta.astro`, `blog/PostCallout.astro` | `rowdy-moms-….mdx` | `components/blog/PostCta.tsx`, `PostCallout.tsx`, passed to MDX as components |
-| `astro-icon` `<Icon name="tabler:…">` | almost every page | `components/common/Icon.tsx`: a **server** component that renders inline SVG from `@iconify-json/tabler` via `@iconify/utils`. Same markup as astro-icon, no client JS, no runtime fetch. 66 distinct `tabler:` icons are used. |
-| `common/ConsentDefault.astro`, `GoogleTagManager.astro`, `GoogleTagManagerNoscript.astro` | Layout | inline in `app/layout.tsx` (see 3.1) |
-| `common/Metadata.astro` (astro-seo + lodash.merge) | Layout | Next Metadata API: defaults in `app/layout.tsx`, `export const metadata` per page, `generateMetadata` for posts |
-| `common/CommonMeta.astro` | Layout | charset and viewport are emitted by Next automatically. `<link rel="sitemap">` is added via `metadata.other` or an explicit `<link>` |
-| `Favicons.astro` | Layout | `app/favicon.ico`, `app/icon.svg`, `app/apple-icon.png` (Next file conventions). The mask-icon is added explicitly. |
-| `CustomStyles.astro` (`:root` vars, body font, `::selection`) | Layout | moved into `app/globals.css` |
-| page-level `<script type="application/ld+json">` (14 pages) | pages | `<script type="application/ld+json" dangerouslySetInnerHTML>` in each page, with the same JSON |
-| page-level inline scripts: contact form (web3forms + `contact_form_submit`), blog search, blog reduced-motion video | contact, blog | `"use client"` components: `ContactForm.tsx`, `BlogSearch.tsx`, `PostVideo.tsx` |
+| Astro                                                                                                               | Used by                                                            | React                                                                                                                                                                                                                           |
+| ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `widgets/Hero.astro`                                                                                                | shop, kids-birthday-party, ranch-experience, san-diego-family-trip | `components/widgets/Hero.tsx`                                                                                                                                                                                                   |
+| `widgets/HeroText.astro`                                                                                            | landing                                                            | `components/widgets/HeroText.tsx`                                                                                                                                                                                               |
+| `widgets/Content.astro`                                                                                             | landing, shop, the 3 stay-and-celebrate subpages                   | `components/widgets/Content.tsx`                                                                                                                                                                                                |
+| `widgets/Steps.astro`                                                                                               | shop, kids-birthday-party                                          | `components/widgets/Steps.tsx`                                                                                                                                                                                                  |
+| `widgets/FAQs.astro`                                                                                                | shop, 3 stay-and-celebrate subpages                                | `components/widgets/FAQs.tsx`                                                                                                                                                                                                   |
+| `widgets/CallToAction.astro`                                                                                        | shop, 3 stay-and-celebrate subpages                                | `components/widgets/CallToAction.tsx`                                                                                                                                                                                           |
+| `ui/Button.astro`, `ui/Headline.astro`, `ui/WidgetWrapper.astro`, `ui/Timeline.astro`                               | the widgets above                                                  | `components/ui/*.tsx`                                                                                                                                                                                                           |
+| `common/Image.astro` (astro:assets + unpic)                                                                         | Hero, Content, Steps                                               | `components/common/Image.tsx` wrapping `next/image`, with `images.unsplash.com` in `remotePatterns`                                                                                                                             |
+| `blog/PostShare.astro` (share bar + client script)                                                                  | blog post page                                                     | `components/blog/PostShare.tsx` (`"use client"`)                                                                                                                                                                                |
+| `blog/PostCta.astro`, `blog/PostCallout.astro`                                                                      | `rowdy-moms-….mdx`                                                 | `components/blog/PostCta.tsx`, `PostCallout.tsx`, passed to MDX as components                                                                                                                                                   |
+| `astro-icon` `<Icon name="tabler:…">`                                                                               | almost every page                                                  | `components/common/Icon.tsx`: a **server** component that renders inline SVG from `@iconify-json/tabler` via `@iconify/utils`. Same markup as astro-icon, no client JS, no runtime fetch. 66 distinct `tabler:` icons are used. |
+| `common/ConsentDefault.astro`, `GoogleTagManager.astro`, `GoogleTagManagerNoscript.astro`                           | Layout                                                             | inline in `app/layout.tsx` (see 3.1)                                                                                                                                                                                            |
+| `common/Metadata.astro` (astro-seo + lodash.merge)                                                                  | Layout                                                             | Next Metadata API: defaults in `app/layout.tsx`, `export const metadata` per page, `generateMetadata` for posts                                                                                                                 |
+| `common/CommonMeta.astro`                                                                                           | Layout                                                             | charset and viewport are emitted by Next automatically. `<link rel="sitemap">` is added via `metadata.other` or an explicit `<link>`                                                                                            |
+| `Favicons.astro`                                                                                                    | Layout                                                             | `app/favicon.ico`, `app/icon.svg`, `app/apple-icon.png` (Next file conventions). The mask-icon is added explicitly.                                                                                                             |
+| `CustomStyles.astro` (`:root` vars, body font, `::selection`)                                                       | Layout                                                             | moved into `app/globals.css`                                                                                                                                                                                                    |
+| page-level `<script type="application/ld+json">` (14 pages)                                                         | pages                                                              | `<script type="application/ld+json" dangerouslySetInnerHTML>` in each page, with the same JSON                                                                                                                                  |
+| page-level inline scripts: contact form (web3forms + `contact_form_submit`), blog search, blog reduced-motion video | contact, blog                                                      | `"use client"` components: `ContactForm.tsx`, `BlogSearch.tsx`, `PostVideo.tsx`                                                                                                                                                 |
 
 Unlisted: `Logo.astro` and `common/SiteVerification.astro` (`googleSiteVerificationId` is empty) are
 unused. SiteVerification becomes a no-op `metadata.verification` entry that I can fill if you give me an ID.
@@ -148,9 +148,10 @@ Nothing in the live site renders these. Dropping them changes no output.
 - UI: `ui/Form.astro`
 - Blog template: `blog/Grid`, `GridItem`, `Headline`, `List`, `ListItem`, `Pagination`, `RelatedPosts`,
   `SinglePost`, `Tags`, `ToBlogLink`
-- Common: `ApplyColorMode`, `ToggleTheme`, `BasicScripts` (theme init, AstroWind menu, social-share, the
-  `intersect` observer; the sdtc Header has its own menu script, and no used markup has `intersect:` classes),
-  `ToggleMenu`, `SocialShare`, `SplitbeeAnalytics`, `Logo`
+- Common: `ApplyColorMode`, `ToggleTheme`, `ToggleMenu`, `SocialShare`, `SplitbeeAnalytics`, `Logo`, and most of
+  `BasicScripts` (theme init, AstroWind menu, social-share). **Correction found in Phase 2:** the `intersect`
+  scroll-in observer in `BasicScripts` _is_ used. The 6 kept widgets fade in on scroll at `md` and up. It's
+  ported as `components/common/IntersectObserver.tsx` (`"use client"`), which re-runs after each route change.
 - Layouts: `PageLayout`, `LandingLayout`, `MarkdownLayout`
 - Config: `src/navigation.ts` (template demo menus), `vendor/integration` (the `astrowind:config` loader,
   replaced by a typed `src/config.ts`), `utils/blog.ts` (template blog helpers; the live blog reads the
@@ -198,12 +199,12 @@ target="_blank">` links. So the "don't change the embed script" rule has nothing
 Rendered FareHarbor anchors in today's build: **105 across 27 pages** (header 2, footer 1 on every page,
 plus page bodies). Distinct URLs:
 
-| Count | URL |
-| --- | --- |
-| 92 | `https://fareharbor.com/embeds/book/powaytrailcompany/items/` |
-| 6 | `…/items/659635/?full-items=yes&flow=no` (horseback-riding) |
-| 3 | `…/items/71809/?full-items=yes&flow=31089` (kids-camps) |
-| 4 | `…/items/755487/calendar/2026/10/?flow=no&full-items=yes` (matcha-on-ice) |
+| Count | URL                                                                       |
+| ----- | ------------------------------------------------------------------------- |
+| 92    | `https://fareharbor.com/embeds/book/powaytrailcompany/items/`             |
+| 6     | `…/items/659635/?full-items=yes&flow=no` (horseback-riding)               |
+| 3     | `…/items/71809/?full-items=yes&flow=31089` (kids-camps)                   |
+| 4     | `…/items/755487/calendar/2026/10/?flow=no&full-items=yes` (matcha-on-ice) |
 
 Two of these are in Markdown post bodies (`first-guided-trail-ride.md`, `golden-hour-canyon-rides.md`). They
 get the attribute through a custom MDX `a` component that adds `data-track` to any `fareharbor.com` href.
@@ -340,8 +341,11 @@ The Phase 4 build log will be checked for any route that isn't marked `○ (Stat
 
 ## 6. Proposed file layout
 
+All code lives under `src/` (Next supports `src/app`), so the `~/` import alias and the `src/components/…`
+folders from the brief are unchanged. Blog posts stay where they are, at `src/data/post/`.
+
 ```
-app/
+src/app/
   layout.tsx            root: <html lang="en">, consent + GTM, fonts, Header/Footer, skip link, PageViewTracker
   globals.css           Tailwind v4 (@import 'tailwindcss', @plugin typography, @theme tokens, utilities, :root vars)
   not-found.tsx
@@ -350,13 +354,14 @@ app/
   blog/page.tsx, blog/[slug]/page.tsx
   sitemap.ts, robots.ts, sitemap-index.xml/route.ts, sitemap-0.xml/route.ts
   favicon.ico, icon.svg, apple-icon.png
-components/{sdtc,widgets,ui,common,blog,analytics}/
-content/post/*.md|*.mdx  (moved from src/data/post, byte-identical; slugs = filenames)
-lib/{config.ts, posts.ts (frontmatter schema with zod, same fields), postMeta.ts, metadata.ts}
-mdx-components.tsx
+src/components/{sdtc,widgets,ui,common,blog,analytics}/
+src/data/post/*.md|*.mdx  (unchanged; slugs = filenames)
+src/lib/{legacyRedirects.ts, config.ts, posts.ts (frontmatter schema with zod, same fields), postMeta.ts, metadata.ts}
+src/mdx-components.tsx
 scripts/{check-routes.mjs, check-redirects.mjs, check-head.mjs, check-datalayer.mjs, screenshots.mjs, lighthouse.mjs}
 public/                  unchanged (except robots.txt, Q4)
-next.config.ts           trailingSlash: true, redirects(), images.remotePatterns
+legacy/                  styles, assets and config kept from Astro until ported (see legacy/README.md)
+next.config.ts           trailingSlash: true, skipTrailingSlashRedirect, redirects(), images.remotePatterns
 ```
 
 Blog MDX: **`next-mdx-remote` (RSC `compileMDX`)**, not `@next/mdx`. Posts are content files with frontmatter
@@ -372,14 +377,26 @@ is ported (no current post has a table, but it costs nothing).
 
 ### Risks
 
-**R1: redirect single hop with `trailingSlash: true`.** With `trailingSlash: true`, Next.js adds its own
-308 redirect from `/old` to `/old/`. If that runs before the custom rule, the bare legacy URLs take two hops
-(308 then 301), and the first hop is a 308, not a 301. I'll test this empirically on the scaffold in Phase 2,
-before porting pages, with `curl` against `next start`. If it chains, the options in order of preference are:
-(i) write the bare-form rules so Next matches them before normalizing, if the build manifest orders custom
-redirects first, which I'll inspect; (ii) move all 66 rules to `vercel.json`, which Vercel evaluates before
-the framework's routes. **Caveat for (ii): `next start` doesn't read `vercel.json`, so the local redirect run
-can't prove it and only the Vercel preview run can.** I'll tell you which path we're on at Checkpoint 2.
+**R1: redirect single hop with `trailingSlash: true`. Confirmed in Phase 2, and resolved.** Next's built-in
+trailing-slash redirect runs before `redirects()`, so on the first scaffold `/service-area/kids-camps`
+answered `308 → /service-area/kids-camps/` and only then `301 → /ride-and-learn/kids-camps/`: two hops,
+the first one a 308. Fix, all in `next.config.ts` (no `vercel.json`, so it's testable with `next start`):
+`skipTrailingSlashRedirect: true` turns the built-in rule off, and the same two normalization rules
+(Next's own patterns, same 308) are appended as the **last** entries of `redirects()`. Redirects are matched in
+order, so every legacy URL in either form now gets exactly one 301, and ordinary pages still get the slash
+added with a 308. The build manifest (`.next/routes-manifest.json`) shows the order: 66 legacy rules, then the
+2 normalizers. Checked against `next start`, and it matches production today:
+
+| Request                            | Production (Cloudflare)                     | Next.js scaffold                             |
+| ---------------------------------- | ------------------------------------------- | -------------------------------------------- |
+| `/service-area/kids-camps?gclid=X` | 301 → `/ride-and-learn/kids-camps/?gclid=X` | 301 → `/ride-and-learn/kids-camps/?gclid=X`  |
+| `/about?gclid=X`                   | 308 → `/about/?gclid=X`                     | 308 → `/about/?gclid=X`                      |
+| `/service-area/horse-boarding/`    | 200 (meta refresh)                          | 301 → `/ride-and-learn/horse-boarding/` (R2) |
+| `/BingSiteAuth.xml/`               | 404                                         | 308 → `/BingSiteAuth.xml`                    |
+
+`/_next/*` (static assets and the image optimizer) is excluded from the normalizers. The legacy rules are read
+from `public/_redirects` at build time by `src/lib/legacyRedirects.ts`, which fails the build on any line it
+doesn't understand, so the file stays the single source of truth.
 
 **R2: `/service-area/horse-boarding/` changes from a 200 meta-refresh to a real 301.** That's better for
 SEO, but it means the "every route returns 200" script must treat it as a redirect, not a page. I've put it in
@@ -430,7 +447,11 @@ are comparable to each other but not to production. Use the Vercel preview run a
 **R11: Consent defaults are all `granted`** with no consent banner. I'm porting them exactly as asked. Flagging
 it only because Google Ads EU/EEA traffic requires a real CMP; if you only target the US, no action.
 
-### Open questions (please answer at Checkpoint 1)
+**R12: ESLint 9, not 10.** The Astro site used ESLint 10. `eslint-config-next` 16.5's React, import and
+jsx-a11y plugins only support ESLint up to 9, and forcing 10 makes `npm ci` fail on peer dependencies (Vercel
+runs `npm ci`). So the site uses ESLint 9.39 with the Next.js recommended config plus the Astro site's own rules.
+
+### Open questions (answered at Checkpoint 1)
 
 - **Q1 (blog):** The blog is live today (5 URLs, in sitemap and nav, redirect target). Port it **live and
   unchanged** (my recommendation), or really disable it? Disabling would 404 those URLs and break 3 redirects

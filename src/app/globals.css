@@ -1,0 +1,122 @@
+/*
+ * Tailwind CSS v4, CSS-first config. Ported from the Astro site:
+ *   - theme tokens and utilities: src/assets/styles/tailwind.css
+ *   - brand variables, body font, selection colour: src/components/CustomStyles.astro
+ * The site is light-only (ui.theme 'light:only'), so the dark variant and every dark: rule are gone.
+ * Fonts are self-hosted by next/font (src/app/fonts.ts), exposed as --font-dm-sans and --font-cormorant.
+ */
+@import 'tailwindcss';
+
+@plugin "@tailwindcss/typography";
+
+/* Scroll-in animations: elements animate once the IntersectObserver client component removes
+   [no-intersect]. Ported from AstroWind's BasicScripts Observer. */
+@custom-variant intersect (&:not([no-intersect]));
+
+@theme {
+  --color-primary: var(--aw-color-primary);
+  --color-secondary: var(--aw-color-secondary);
+  --color-accent: var(--aw-color-accent);
+  --color-default: var(--aw-color-text-default);
+  --color-muted: var(--aw-color-text-muted);
+
+  --font-sans:
+    var(--aw-font-sans, ui-sans-serif), ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-serif: var(--aw-font-serif, ui-serif), ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+  --font-heading: var(--aw-font-heading, ui-serif), ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+
+  --animate-fade: fadeInUp 0.8s ease-out both;
+
+  @keyframes fadeInUp {
+    0% {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+:root {
+  --aw-font-sans: var(--font-dm-sans);
+  --aw-font-serif: var(--font-cormorant);
+  --aw-font-heading: var(--font-cormorant);
+
+  /* San Diego Trail Company brand palette */
+  --aw-color-primary: #3b2314; /* Deep Saddle Brown */
+  --aw-color-secondary: #c49a3c; /* Sunbaked Gold */
+  --aw-color-accent: #8a9e7b; /* Canyon Sage */
+
+  --aw-color-text-heading: #3b2314;
+  --aw-color-text-default: #2c2c2c; /* Charcoal */
+  --aw-color-text-muted: rgb(44 44 44 / 66%);
+  --aw-color-bg-page: #f5f0e8; /* Warm Linen */
+
+  --aw-color-bg-page-dark: #3b2314;
+
+  ::selection {
+    background-color: #c49a3c;
+    color: #3b2314;
+  }
+}
+
+body {
+  font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  background-color: #f5f0e8;
+  color: #2c2c2c;
+}
+
+@utility bg-page {
+  background-color: var(--aw-color-bg-page);
+}
+
+@utility bg-dark {
+  background-color: var(--aw-color-bg-page-dark);
+}
+
+@utility bg-light {
+  background-color: var(--aw-color-bg-page);
+}
+
+@utility text-page {
+  color: var(--aw-color-text-page);
+}
+
+@utility text-muted {
+  color: var(--aw-color-text-muted);
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center rounded-full border-gray-400 border bg-transparent font-medium text-center text-base text-page leading-snug transition py-3.5 px-6 md:px-8 ease-in duration-200 focus:ring-blue-500 focus:ring-offset-blue-200 focus:ring-2 focus:ring-offset-2 hover:bg-gray-100 hover:border-gray-600 cursor-pointer;
+}
+
+@utility btn-primary {
+  @apply btn font-semibold bg-primary text-white border-primary hover:bg-secondary hover:border-secondary hover:text-white;
+}
+
+@utility btn-secondary {
+  @apply btn;
+}
+
+@utility btn-tertiary {
+  @apply btn border-none shadow-none text-muted hover:text-gray-900;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .motion-safe\:md\:opacity-0,
+  .intersect-once {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
