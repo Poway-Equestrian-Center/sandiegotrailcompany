@@ -16,7 +16,9 @@ const TRAILING_SLASH_REDIRECTS = [
     permanent: true,
   },
   {
-    source: '/:notfile((?!\\.well-known(?:/.*)?)(?!_next(?:/.*)?)(?:[^/]+/)*[^/\\.]+)',
+    // (?!/) is essential: Next appends an optional trailing slash to every source pattern, so without it
+    // this rule would also match /about/ and redirect it to itself in a loop.
+    source: '/:notfile((?!\\.well-known(?:/.*)?)(?!_next(?:/.*)?)(?:[^/]+/)*[^/\\.]+(?!/))',
     destination: '/:notfile/',
     permanent: true,
   },
