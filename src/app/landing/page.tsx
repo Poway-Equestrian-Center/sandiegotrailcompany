@@ -1,0 +1,184 @@
+import type { Metadata } from 'next';
+
+import { buildMetadata } from '~/lib/metadata';
+
+import Content from '~/components/widgets/Content';
+import HeroText from '~/components/widgets/HeroText';
+
+const BOOK_URL = 'https://fareharbor.com/embeds/book/powaytrailcompany/items/';
+
+const meta = {
+  title: 'Our Services | San Diego Trail Company',
+  description:
+    'Explore our offerings including horseback riding lessons, guided trail rides, kids camps, and a true dude ranch experience in Poway, CA.',
+};
+
+export const metadata: Metadata = buildMetadata({ ...meta, path: '/landing/' });
+
+/** Ported from src/pages/landing/index.astro. */
+export default function Page() {
+  return (
+    <>
+      <HeroText
+        title="Our Services"
+        subtitle="Discover the perfect equestrian experience at San Diego Trail Company. From beginner lessons to unforgettable sunset trail rides."
+      />
+
+      {/* Horseback Riding Lessons */}
+      <Content
+        id="horseback-riding-lessons"
+        isReversed
+        title="Horseback Riding Lessons"
+        subtitle="Build a strong foundation and learn the art of horsemanship with our experienced instructors."
+        items={[
+          {
+            title: 'For All Ages & Skill Levels',
+            description:
+              'Whether you are a complete beginner or looking to refine your skills, we have a program for you.',
+            icon: 'tabler:school',
+          },
+          {
+            title: 'Safe, Reliable Horses',
+            description: 'Learn on our well-trained and gentle lesson horses in a supportive environment.',
+            icon: 'tabler:shield-check',
+          },
+        ]}
+        image={{
+          src: 'https://images.unsplash.com/photo-1553531580-652231e34e2c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwyfHxob3JzZWJhY2slMjBsZXNzb258ZW58MXx8fHwxNzgxNjI4MTEwfDA&ixlib=rb-4.1.0&q=80&w=1080',
+          alt: 'Horseback riding lessons',
+        }}
+        callToAction={{
+          text: 'Get Info',
+          href: '/contact/',
+          variant: 'primary',
+        }}
+      />
+
+      {/* Trail Riding */}
+      <Content
+        id="trail-riding"
+        isAfterContent
+        title="Guided Trail Rides"
+        subtitle="Experience the beauty of Southern California's backcountry on horseback."
+        items={[
+          {
+            title: 'Scenic Canyons & Vistas',
+            description: 'Ride through winding trails, ancient oak groves, and breathtaking viewpoints.',
+            icon: 'tabler:mountain',
+          },
+          {
+            title: 'Small, Private Groups',
+            description: 'Enjoy an intimate experience with our knowledgeable and friendly guides.',
+            icon: 'tabler:users',
+          },
+        ]}
+        image={{
+          src: 'https://images.unsplash.com/photo-1765313273854-fcee815acdea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwzfHxob3JzZWJhY2slMjByaWRpbmclMjB0cmFpbHxlbnwxfHx8fDE3ODA2MjgxMDh8MA&ixlib=rb-4.1.0&q=80&w=1080',
+          alt: 'Trail riding at golden hour',
+        }}
+        callToAction={{
+          text: 'Book Now',
+          href: BOOK_URL,
+          target: '_blank',
+          variant: 'primary',
+        }}
+      />
+
+      {/* Kids Camps */}
+      <Content
+        id="kids-camps"
+        isAfterContent
+        title="Kids Summer Camp"
+        subtitle="Unforgettable outdoor experiences where kids learn horsemanship, teamwork, and confidence. Weekdays, 8 AM-1 PM, June through July."
+        items={[
+          {
+            title: 'Hands-On Learning',
+            description: 'Daily riding, grooming, tacking, and fun educational horse-related games.',
+            icon: 'tabler:mood-smile',
+          },
+          {
+            title: 'Safe & Structured',
+            description: 'A safe, structured, and engaging environment for every camper, every week.',
+            icon: 'tabler:shield',
+          },
+        ]}
+        image={{
+          src: 'https://images.unsplash.com/photo-1628043689405-b07db35be6b4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxraWRzJTIwaG9yc2V8ZW58MXx8fHwxNzgxNjI4MTEzfDA&ixlib=rb-4.1.0&q=80&w=1080',
+          alt: 'Kids having fun at horse camp',
+        }}
+        callToAction={{
+          text: 'View Camp Details',
+          href: '/ride-and-learn/kids-camps/',
+          variant: 'primary',
+        }}
+      />
+
+      {/* Dude Ranch Experience */}
+      <Content
+        id="dude-ranch-experience"
+        isReversed
+        isAfterContent
+        title="The Dude Ranch Experience"
+        subtitle="Escape the city and step into the Old West with our boutique ranch stays and experiences."
+        items={[
+          {
+            title: 'Rustic Luxury',
+            description: 'Comfortable accommodations combined with authentic ranch living.',
+            icon: 'tabler:tent',
+          },
+          {
+            title: 'Immersive Activities',
+            description: 'Combine your stay with trail rides, cookouts, and stargazing.',
+            icon: 'tabler:campfire',
+          },
+        ]}
+        image={{
+          src: 'https://images.unsplash.com/photo-1777245397327-042bf06abfcc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHw1fHxyYW5jaCUyMGFlcmlhbCUyMHZpZXclMjBkdXNrfGVufDF8fHx8MTc4MDYyODEwOXww&ixlib=rb-4.1.0&q=80&w=1080',
+          alt: 'Beautiful ranch at dusk',
+        }}
+        callToAction={{
+          text: 'Explore Ranch Stays',
+          href: '/stay-and-celebrate/',
+          variant: 'primary',
+        }}
+      />
+      {/* Birthday Party Packages */}
+      <Content
+        id="birthday-party"
+        isAfterContent
+        title="Birthday Party Packages"
+        subtitle="Host an unforgettable birthday celebration at the ranch with a custom trail ride and dedicated party space."
+        items={[
+          {
+            title: 'Guided Trail Rides',
+            description:
+              "Saddle up with friends and family for a scenic ride tailored to your group's age and experience level.",
+            icon: 'tabler:horse',
+          },
+          {
+            title: 'Ranch & Horse Access',
+            description:
+              'Meet our friendly horses, learn basic horsemanship, and enjoy the beautiful natural surroundings.',
+            icon: 'tabler:trees',
+          },
+          {
+            title: 'Dedicated Party Space',
+            description:
+              'Use our shaded picnic areas and facilities to cut the cake, open presents, and celebrate after the ride.',
+            icon: 'tabler:confetti',
+          },
+        ]}
+        image={{
+          src: 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
+          alt: 'Children enjoying a birthday party celebration',
+        }}
+        callToAction={{
+          text: 'Book a Party',
+          href: BOOK_URL,
+          target: '_blank',
+          variant: 'primary',
+        }}
+      />
+    </>
+  );
+}
