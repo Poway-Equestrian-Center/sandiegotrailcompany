@@ -3,13 +3,15 @@ import type { Metadata } from 'next';
 import Link from '~/components/common/Link';
 import { buildMetadata } from '~/lib/metadata';
 
-// Port of pages/404.astro, served with a 404 status. Canonical/og:url are /404/ as in the Astro build
-// (otherwise the root layout's homepage canonical would apply), and robots says noindex like Next's own tag.
-export const metadata: Metadata = buildMetadata({
-  title: 'Page Not Found',
-  path: '/404/',
-  robots: { index: false, follow: true },
-});
+// Port of pages/404.astro, served with a 404 status and noindex. The Astro build gave it a canonical of
+// /404/, which is not a real page; it gets no canonical or og:url here (MIGRATION.md R7). Without the explicit
+// nulls the root layout's homepage canonical would apply.
+const base = buildMetadata({ title: 'Page Not Found', path: '/404/', robots: { index: false, follow: true } });
+export const metadata: Metadata = {
+  ...base,
+  alternates: { canonical: null },
+  openGraph: { ...base.openGraph, url: undefined },
+};
 
 export default function NotFound() {
   return (
