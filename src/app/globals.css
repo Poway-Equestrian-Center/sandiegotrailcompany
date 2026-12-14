@@ -173,3 +173,107 @@ body {
   color: #9c5c60;
   border: 1px solid #e5c3c5;
 }
+
+/* Blog share bar (was a scoped <style> in blog/PostShare.astro) */
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 1px solid rgba(59, 35, 20, 0.2);
+  color: #3b2314;
+  transition: all 0.2s;
+}
+.share-btn:hover,
+.share-btn:focus-visible {
+  background-color: #c49a3c;
+  border-color: #c49a3c;
+}
+.share-status:empty {
+  display: none;
+}
+
+/* Blog post body (was a scoped <style> in pages/blog/[...slug].astro) */
+.post-body figure {
+  margin: 2em 0;
+}
+.post-body figure img {
+  width: 100%;
+  border-radius: 0.5rem;
+}
+.post-body figcaption {
+  font-size: 13px;
+  color: rgba(44, 44, 44, 0.66);
+  margin-top: 0.6em;
+}
+.post-body .post-cta {
+  margin: 2em 0;
+}
+.post-body .post-cta p {
+  margin: 0;
+  font-size: inherit;
+  color: inherit;
+  line-height: inherit;
+}
+.post-body .post-cta a {
+  text-decoration: none;
+}
+.post-body p {
+  font-size: 17px;
+  color: #2c2c2c;
+  line-height: 1.85;
+  margin-bottom: 1.4em;
+}
+.post-body h2 {
+  font-family: var(--font-cormorant), serif;
+  font-size: clamp(26px, 3.5vw, 34px);
+  font-weight: 400;
+  color: #3b2314;
+  line-height: 1.2;
+  margin-top: 1.8em;
+  margin-bottom: 0.6em;
+}
+.post-body h3 {
+  font-family: var(--font-cormorant), serif;
+  font-size: 24px;
+  font-weight: 400;
+  color: #3b2314;
+  margin-top: 1.4em;
+  margin-bottom: 0.5em;
+}
+.post-body a {
+  color: #c49a3c;
+  text-decoration: underline;
+}
+.post-body a:hover {
+  filter: brightness(1.1);
+}
+.post-body ul {
+  margin: 0 0 1.4em 0;
+  padding-left: 1.2em;
+  list-style: disc;
+}
+.post-body ol {
+  margin: 0 0 1.4em 0;
+  padding-left: 1.2em;
+  list-style: decimal;
+}
+.post-body li {
+  font-size: 17px;
+  color: #2c2c2c;
+  line-height: 1.7;
+  margin-bottom: 0.5em;
+}
+.post-body strong {
+  color: #3b2314;
+  font-weight: 600;
+}
+.post-body blockquote {
+  border-left: 3px solid #8a9e7b;
+  padding-left: 1.2em;
+  margin: 1.6em 0;
+  font-style: italic;
+  color: #3b2314;
+}
