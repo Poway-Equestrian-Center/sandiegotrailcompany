@@ -17,7 +17,7 @@ site (27 HTML pages, `dist/`). Nothing has been committed, tagged or pushed yet.
 | Q2 | Tracking approach **(b)**: `page_view` dataLayer event on client-side route changes, none on first load; internal links use `next/link`. |
 | Q3 | Fonts: DM Sans and Cormorant Garamond self-hosted with `next/font/google`. |
 | Q4 | `public/robots.txt` moves to `legacy/` and `app/robots.ts` serves the same content. |
-| Q5 | `/landing/` title is fixed to a single suffix: "Our Services \| San Diego Trail Company". |
+| Q5 | `/landing/` keeps its current double title suffix ("Our Services \| San Diego Trail Company \| San Diego Trail Company") for parity. |
 | Q6 | All work goes on `nextjs-rebuild`. The session branch is not used. |
 
 ## 1. Route inventory
