@@ -94,18 +94,18 @@ const galleryTop = [
   },
   {
     src: '/images/marketing/camp-obstacle-cones.jpg',
-    alt: 'A camper rides through an arena obstacle course marked with orange cones',
+    alt: 'A smiling camper in a helmet sits on a chestnut horse in a foggy arena',
   },
 ];
 
 const galleryBottom = [
   {
     src: '/images/marketing/camp-arena-fog.jpg',
-    alt: 'Two young campers ride single-file through a foggy arena at dawn',
+    alt: 'A camper rides a chestnut horse across the arena, past the ranch buildings',
   },
   {
     src: '/images/marketing/camp-portrait-hillside.jpg',
-    alt: 'A camper rides past ranch buildings and hillside under a partly cloudy sky',
+    alt: 'Campers on horseback line up on the trail with rocky hills behind them',
   },
   {
     src: '/images/marketing/camp-road-group.jpg',
