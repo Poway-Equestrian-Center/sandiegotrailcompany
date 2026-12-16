@@ -28,7 +28,7 @@ All versions are pinned exactly in `package.json`.
 | `npm run dev`             | Dev server at http://localhost:3000                                            |
 | `npm run build`           | Production build (`.next/`)                                                    |
 | `npm start`               | Serve the production build at http://localhost:3000                            |
-| `npm run check`           | ESLint + Prettier check + `tsc --noEmit`                                       |
+| `npm run check`           | ESLint + Prettier check + type check (`next typegen`, `tsc`)                   |
 | `npm run fix`             | Auto-fix ESLint + Prettier issues                                              |
 | `npm run verify -- <url>` | Routes, redirects, apex, page code and dataLayer checks against a running site |
 
